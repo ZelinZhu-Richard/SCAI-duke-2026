@@ -8,6 +8,10 @@
 
 > When voice AI mishears an accent, the person on the other end pays the price — in time, in money, and in dignity. EqualVoice measures that gap.
 
+![EqualVoice Equity Scorecard: transcription error by accent group with 95% confidence intervals, intent label coverage and exploratory intent results](docs/assets/equity_scorecard.png)
+
+*Equity Scorecard from the current cached run: 100 Common Voice clips, 5 accent groups, Whisper `tiny`. Aggregates only. See [Methodology & limitations](#methodology--limitations).*
+
 ---
 
 ## Table of Contents
@@ -130,7 +134,7 @@ The full pipeline runs in roughly **20 minutes** once dependencies and audio are
 
 ### Requirements
 
-- **Python 3.12.12** (the scripts will exit on a different version)
+- **Python 3.12.x** (the scripts exit on other minor versions)
 - **ffmpeg** for Whisper audio decoding
 - ~2 GB free disk for models + samples
 
@@ -223,20 +227,41 @@ You'll get four charts in `visualizations/`:
 
 | File | Shows |
 | --- | --- |
-| `cer_by_accent.png` | Character Error Rate per accent group |
-| `intent_errors.png` | Misrouting rate per accent group |
-| `disparity_heatmap.png` | Disparity index vs. baseline |
-| `summary_dashboard.png` | Combined 4-panel view for the demo |
+| `summary_dashboard.png` | **Equity Scorecard**: KPIs, CER by accent (primary outcome), intent label coverage, exploratory intent results |
+| `cer_by_accent.png` | Mean CER per group with 95% bootstrap CI over the per-utterance distribution |
+| `intent_errors.png` | Intent misclassification on known-intent rows, with Wilson 95% CI and N/A where no labels exist |
+| `disparity_heatmap.png` | Jeffreys-smoothed error ratio vs. the reference group, 95% credible interval, log scale |
+| `uml_diagram.png` | Pipeline overview |
 
-### Expected results
+Add `--formats png,svg` for vector output. Every chart value comes from `scripts/equity_core.py`, the same code that writes `metrics.json`.
 
-| Group | Error rate | Intent accuracy |
-| --- | --- | --- |
-| US English | ~5–10% | 90–95% |
-| Indian / African English | ~15–25% | 65–75% |
-| **Disparity** | **2–6× higher** for non-native speakers | |
+### Measured results (current cached run)
 
-After the normalization layer, ESL error rates typically drop by 5–15% and intent accuracy improves by 10–15% — proving the benchmark not only **exposes** bias but enables **mitigation**.
+| Group | n | Mean CER [95% CI] | Labeled intents |
+| --- | --- | --- | --- |
+| US (reference) | 20 | 7.9% [5.2%, 11.2%] | 2 |
+| Canadian | 20 | 7.0% [3.6%, 11.1%] | 0 |
+| African | 20 | 9.1% [5.2%, 13.8%] | 1 |
+| England | 20 | 10.6% [5.4%, 16.1%] | 1 |
+| India | 20 | 18.8% [11.0%, 28.1%] | 2 |
+
+Overall CER: 10.7% (utterance mean) and 9.7% (corpus-level). India has the highest observed mean CER; its interval overlaps the reference group's only slightly, so treat this as a signal to investigate, not an established effect.
+
+Only 6 of the 100 clips have a known intent. Normalization changed none of their outcomes (0 incorrect→correct, 0 correct→incorrect). **These data do not support any claim about intent disparity or mitigation.**
+
+### Methodology & limitations
+
+- **CER** is the primary evaluable outcome. Group values are utterance-level means with 95% percentile-bootstrap confidence intervals (2,000 resamples, seed 42). Rows with a missing reference are excluded, not scored as 100% error.
+- **Intent accuracy** uses known-intent rows only, with Wilson 95% confidence intervals. A group with no labeled rows reports `null`, never a different population. The legacy `accuracy_by_group` JSON field keeps its original full-population meaning, where `unknown`→`unknown` counts as correct.
+- **Disparity** is a Jeffreys-smoothed error ratio vs. the reference group, with a 95% Bayesian *credible* interval from Beta posterior draws. A point estimate above 1× is not proof of disparity. The "highest" group is chosen after looking at the data, so its interval is per-group.
+- **Independence:** utterances are treated as independent. If clips share speakers, the intervals are too narrow. A speaker-level cluster bootstrap is future work.
+- **Scale:** 20 clips per group from one dataset and one model size. The results are exploratory.
+
+### Tests
+
+```bash
+python -m unittest discover -s tests -t . -v
+```
 
 ### Troubleshooting
 
@@ -262,8 +287,11 @@ SCAI-Duke-2026/
 │   ├── prepare_data.py         # Optional HF-based curation
 │   ├── run_whisper.py          # ASR transcription
 │   ├── classify_intent.py      # Intent classification
-│   ├── calculate_metrics.py    # CER + disparity metrics
-│   └── visualize.py            # Chart generation
+│   ├── equity_core.py          # Shared statistical core (CER, CIs, disparity)
+│   ├── calculate_metrics.py    # metrics.json writer
+│   └── visualize.py            # Equity Scorecard + charts
+├── tests/                      # unittest suite (core + end-to-end CLI)
+├── docs/assets/                # Committed scorecard preview
 ├── results/
 │   ├── transcripts.csv
 │   ├── intents.csv

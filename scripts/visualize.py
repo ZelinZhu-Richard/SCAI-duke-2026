@@ -1,456 +1,446 @@
 """
 Visualization Script
-Creates publication-quality charts for ASR equity benchmark results
+Renders the EqualVoice Equity Scorecard and detailed charts from the shared evaluation.
+
+Every value drawn here comes from ``equity_core.evaluate`` — the same summary that
+calculate_metrics.py writes to metrics.json.
 
 Usage:
-    python scripts/visualize.py --input results/intents.csv --output visualizations/
+    python scripts/visualize.py --input results/intents.csv --output visualizations/ [--formats png,svg]
 """
 
 import argparse
 import os
 import tempfile
 from pathlib import Path
+
 import pandas as pd
 
-# Ensure writable cache dirs in restricted environments.
-home_mpl = Path.home() / ".matplotlib"
-if not os.access(home_mpl.parent, os.W_OK):
+# Writable cache dirs in restricted / headless environments.
+if not os.access(Path.home(), os.W_OK):
     os.environ.setdefault("MPLCONFIGDIR", os.path.join(tempfile.gettempdir(), "mplconfig"))
-if not os.access(Path.home() / ".cache", os.W_OK):
-    os.environ.setdefault("XDG_CACHE_HOME", os.path.join(tempfile.gettempdir(), "xdg_cache"))
 
 import matplotlib
-# Use a non-interactive backend so chart generation works in headless environments.
+
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-import seaborn as sns
-import numpy as np
-import Levenshtein
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
+from matplotlib.ticker import FuncFormatter, PercentFormatter  # noqa: E402
+
 try:
+    import equity_core as ec
     from _python_version_check import ensure_python_3_12_12
 except ModuleNotFoundError:
+    from scripts import equity_core as ec
     from scripts._python_version_check import ensure_python_3_12_12
 
-# Set style
-sns.set_style("whitegrid")
-sns.set_palette("Set2")
-plt.rcParams['figure.dpi'] = 300
+# Backward-compatible re-exports.
+calculate_cer = ec.cer
+coerce_bool = ec.coerce_bool
+
+# ----------------------------------------------------------------------------- design tokens
+BG = "#F7F8FA"
+CARD = "#FFFFFF"
+INK = "#142438"
+MUTED = "#5B6B7F"
+FAINT = "#94A3B8"
+GRID = "#E3E7ED"
+BORDER = "#DDE2EA"
+SHADE = "#C26A27"   # muted amber for "above reference" regions (never red/green)
+DPI = 300
 
 
-def calculate_cer(reference, hypothesis):
-    if pd.isna(reference) or pd.isna(hypothesis):
-        return 1.0
-    if len(reference) == 0:
-        return 1.0 if len(hypothesis) > 0 else 0.0
-    distance = Levenshtein.distance(str(reference).lower(), str(hypothesis).lower())
-    return distance / len(reference)
+def apply_theme():
+    plt.rcParams.update({
+        "font.family": "DejaVu Sans",
+        "font.size": 10,
+        "text.color": INK,
+        "axes.labelcolor": MUTED,
+        "axes.edgecolor": BORDER,
+        "axes.facecolor": CARD,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.spines.left": False,
+        "axes.grid": False,
+        "xtick.color": MUTED,
+        "ytick.color": INK,
+        "xtick.labelsize": 9,
+        "ytick.labelsize": 10,
+        "ytick.major.size": 0,
+        "figure.facecolor": BG,
+        "savefig.facecolor": BG,
+        "legend.frameon": False,
+    })
 
 
-def coerce_bool(series):
-    """
-    Robust bool conversion for columns that may be bool, numeric, or strings.
-    """
-    if pd.api.types.is_bool_dtype(series):
-        return series
-
-    lowered = series.astype(str).str.strip().str.lower()
-    truthy = {"true", "1", "yes", "y"}
-    falsy = {"false", "0", "no", "n"}
-    mapped = lowered.map(lambda x: True if x in truthy else (False if x in falsy else pd.NA))
-
-    if mapped.isna().any():
-        unmatched = sorted(set(lowered[mapped.isna()].tolist()))
-        raise ValueError(
-            f"Unrecognized boolean values in intent column: {unmatched[:5]}. "
-            "Expected values like True/False, 1/0, yes/no."
-        )
-
-    return mapped.astype(bool)
+def _xgrid(ax):
+    ax.grid(axis="x", color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
 
 
-def create_cer_chart(intents_df, output_dir="visualizations", baseline_group="US"):
-    """
-    Bar chart: Character Error Rate by Accent Group
-
-    Args:
-        intents_df (pd.DataFrame): DataFrame with CER calculations
-        output_dir (str): Output directory for chart
-    """
-    print("\nCreating CER by Accent Group chart...")
-
-    # Calculate CER by group
-    cer_by_group = intents_df.groupby("accent_group")["cer"].agg(["mean", "std"]).sort_values("mean")
-
-    fig, ax = plt.subplots(figsize=(10, 6))
-
-    groups = cer_by_group.index
-    cer_means = cer_by_group["mean"] * 100
-    cer_stds = (cer_by_group["std"] * 100).fillna(0).clip(lower=0)
-
-    # Create bars
-    bars = ax.bar(groups, cer_means, yerr=cer_stds, capsize=5,
-                   color=sns.color_palette("Set2", len(groups)), alpha=0.8)
-
-    # Styling
-    ax.set_ylabel("Character Error Rate (%)", fontsize=14, fontweight="bold")
-    ax.set_xlabel("Accent Group", fontsize=14, fontweight="bold")
-    ax.set_title("ASR Transcription Accuracy by Accent Group\n(Lower is Better)",
-                 fontsize=16, fontweight="bold", pad=20)
-
-    # Add baseline reference line
-    baseline_label = baseline_group if baseline_group in groups else groups[0]
-    baseline_cer = cer_means.loc[baseline_label]
-    ax.axhline(y=baseline_cer, color="red", linestyle="--", linewidth=2,
-               label=f"Baseline ({baseline_label}): {baseline_cer:.1f}%", alpha=0.7)
-
-    # Add value labels on bars
-    for bar in bars:
-        height = bar.get_height()
-        ax.text(bar.get_x() + bar.get_width()/2., height + 1,
-                f'{height:.1f}%', ha='center', va='bottom', fontsize=12, fontweight="bold")
-
-    ax.legend(fontsize=12)
-    cer_ymax = max(cer_means) * 1.2
-    if cer_ymax <= 0:
-        cer_ymax = 5
-        ax.text(
-            0.5, 0.95,
-            "All CER values are 0%.",
-            transform=ax.transAxes,
-            ha="center", va="top", fontsize=10
-        )
-    ax.set_ylim(0, cer_ymax)
-    plt.xticks(rotation=15, ha="right")
-    plt.tight_layout()
-
-    output_path = os.path.join(output_dir, "cer_by_accent.png")
-    plt.savefig(output_path, dpi=300, bbox_inches="tight")
-    print(f"  ✅ Saved: {output_path}")
-    plt.close()
+def _ypos(ev):
+    """Reference group on top; same order in every panel."""
+    return {g: i for i, g in enumerate(ev.order)}
 
 
-def create_intent_error_chart(intents_df, output_dir="visualizations"):
-    """
-    Bar chart: Intent Misclassification Rate by Group
-
-    Args:
-        intents_df (pd.DataFrame): DataFrame with intent correctness
-        output_dir (str): Output directory for chart
-    """
-    print("\nCreating Intent Misclassification chart...")
-
-    # Calculate error rates by group
-    accuracy_by_group = intents_df.groupby("accent_group")["intent_correct"].mean() * 100
-    error_rates = 100 - accuracy_by_group
-    error_rates = error_rates.sort_values()
-
-    fig, ax = plt.subplots(figsize=(10, 6))
-
-    groups = error_rates.index
-    values = error_rates.values
-
-    # Create gradient color based on error rate
-    colors = plt.cm.Reds_r(np.linspace(0.3, 0.9, len(groups)))
-    bars = ax.bar(groups, values, color=colors, alpha=0.9)
-
-    # Styling
-    ax.set_ylabel("Intent Misclassification Rate (%)", fontsize=14, fontweight="bold")
-    ax.set_xlabel("Accent Group", fontsize=14, fontweight="bold")
-    ax.set_title("Customer Support Call Misrouting by Accent\n(Lower is Better)",
-                 fontsize=16, fontweight="bold", pad=20)
-
-    # Add value labels
-    for bar in bars:
-        height = bar.get_height()
-        ax.text(bar.get_x() + bar.get_width()/2., height + 0.5,
-                f'{height:.1f}%', ha='center', va='bottom', fontsize=12, fontweight="bold")
-
-    y_max = max(values) * 1.3
-    if y_max <= 0:
-        y_max = 5
-        ax.text(
-            0.5, 0.95,
-            "All misclassification rates are 0%. Check intent labels if unexpected.",
-            transform=ax.transAxes,
-            ha="center", va="top", fontsize=10
-        )
-    ax.set_ylim(0, y_max)
-    plt.xticks(rotation=15, ha="right")
-    plt.tight_layout()
-
-    output_path = os.path.join(output_dir, "intent_errors.png")
-    plt.savefig(output_path, dpi=300, bbox_inches="tight")
-    print(f"  ✅ Saved: {output_path}")
-    plt.close()
+def _ylabels(ax, ev, extra=None):
+    pos = _ypos(ev)
+    ax.set_yticks(list(pos.values()))
+    labels = []
+    for g in ev.order:
+        lab = f"{g}  (ref)" if ev.groups.at[g, "is_baseline"] else g
+        if extra:
+            lab += extra(g)
+        labels.append(lab)
+    ax.set_yticklabels(labels)
+    ax.set_ylim(len(pos) - 0.5, -0.6)
 
 
-def create_disparity_heatmap(intents_df, baseline_group="US", output_dir="visualizations"):
-    """
-    Heatmap showing disparity index
-
-    Args:
-        intents_df (pd.DataFrame): DataFrame with results
-        baseline_group (str): Baseline accent group
-        output_dir (str): Output directory for chart
-    """
-    print("\nCreating Disparity Index heatmap...")
-
-    # Use smoothed error rates to avoid divide-by-zero explosions on small samples.
-    grouped = intents_df.groupby("accent_group")["intent_correct"].agg(["sum", "count"])
-    grouped["errors"] = grouped["count"] - grouped["sum"]
-    grouped["error_rate"] = ((grouped["errors"] + 0.5) / (grouped["count"] + 1.0)) * 100
-    error_rates = grouped[["error_rate"]]
-
-    if baseline_group not in error_rates.index:
-        baseline_group = error_rates.index[0]
-
-    baseline_error = error_rates.loc[baseline_group, "error_rate"]
-    error_rates["disparity_index"] = error_rates["error_rate"] / baseline_error
-
-    # Sort by disparity index
-    error_rates = error_rates.sort_values("disparity_index")
-
-    fig, ax = plt.subplots(figsize=(8, 6))
-
-    # Reshape for heatmap
-    heatmap_data = error_rates["disparity_index"].values.reshape(-1, 1)
-
-    sns.heatmap(heatmap_data, annot=True, fmt=".2f", cmap="RdYlGn_r",
-                yticklabels=error_rates.index, xticklabels=["Disparity Index"],
-                cbar_kws={"label": "Disparity Index (higher = more bias)"},
-                ax=ax, vmin=0.5, vmax=max(2.0, heatmap_data.max()),
-                linewidths=2, linecolor="white", annot_kws={"fontsize": 14, "fontweight": "bold"})
-
-    ax.set_title("ASR Equity Disparity Index\n(1.0 = equal to baseline, >1.0 = worse)",
-                 fontsize=16, fontweight="bold", pad=20)
-    ax.set_yticklabels(ax.get_yticklabels(), rotation=0, fontsize=12)
-    ax.set_xlabel("")
-
-    plt.tight_layout()
-
-    output_path = os.path.join(output_dir, "disparity_heatmap.png")
-    plt.savefig(output_path, dpi=300, bbox_inches="tight")
-    print(f"  ✅ Saved: {output_path}")
-    plt.close()
+def _marker_edge(ev, g):
+    return (INK, 1.8) if ev.groups.at[g, "is_baseline"] else ("white", 1.2)
 
 
-def create_combined_summary(intents_df, output_dir="visualizations", intent_df=None):
-    """
-    Create a combined summary figure with multiple subplots
+# ----------------------------------------------------------------------------- panels
 
-    Args:
-        intents_df (pd.DataFrame): DataFrame with all results
-        output_dir (str): Output directory for chart
-    """
-    print("\nCreating combined summary figure...")
-
-    if intent_df is None:
-        intent_df = intents_df
-
-    fig, axes = plt.subplots(2, 2, figsize=(16, 12))
-    fig.suptitle("ASR Equity Benchmark: Complete Analysis", fontsize=18, fontweight="bold", y=0.995)
-
-    # 1. CER by group
-    ax1 = axes[0, 0]
-    cer_by_group = intents_df.groupby("accent_group")["cer"].mean().sort_values() * 100
-    cer_by_group.plot(kind="bar", ax=ax1, color=sns.color_palette("Set2", len(cer_by_group)))
-    ax1.set_title("Character Error Rate by Accent", fontsize=14, fontweight="bold")
-    ax1.set_ylabel("CER (%)", fontsize=12)
-    ax1.set_xlabel("Accent Group", fontsize=12)
-    ax1.tick_params(axis='x', rotation=45)
-
-    # 2. Intent accuracy by group
-    ax2 = axes[0, 1]
-    accuracy_by_group = intent_df.groupby("accent_group")["intent_correct"].mean() * 100
-    accuracy_by_group = accuracy_by_group.sort_values()
-    accuracy_by_group.plot(kind="bar", ax=ax2, color=sns.color_palette("Greens", len(accuracy_by_group)))
-    ax2.set_title("Intent Classification Accuracy", fontsize=14, fontweight="bold")
-    ax2.set_ylabel("Accuracy (%)", fontsize=12)
-    ax2.set_xlabel("Accent Group", fontsize=12)
-    ax2.tick_params(axis='x', rotation=45)
-    ax2.set_ylim(0, 100)
-
-    # 3. Sample counts
-    ax3 = axes[1, 0]
-    sample_counts = intents_df["accent_group"].value_counts().sort_values()
-    sample_counts.plot(kind="barh", ax=ax3, color=sns.color_palette("Blues", len(sample_counts)))
-    ax3.set_title("Sample Distribution", fontsize=14, fontweight="bold")
-    ax3.set_xlabel("Number of Samples", fontsize=12)
-    ax3.set_ylabel("Accent Group", fontsize=12)
-
-    # 4. Error distribution scatter (always show all samples)
-    ax4 = axes[1, 1]
-    scatter_df = intents_df.copy()
-    rng = np.random.default_rng(42)
-    scatter_df["intent_y"] = (
-        scatter_df["intent_correct"].astype(int)
-        + rng.uniform(-0.08, 0.08, size=len(scatter_df))
-    )
-    for group in scatter_df["accent_group"].unique():
-        group_data = scatter_df[scatter_df["accent_group"] == group]
-        ax4.scatter(
-            group_data["cer"] * 100,
-            group_data["intent_y"],
-            alpha=0.6,
-            s=70,
-            label=group
-        )
-    ax4.set_title("CER vs Intent Correctness (All Samples)", fontsize=14, fontweight="bold")
-    ax4.set_xlabel("Character Error Rate (%)", fontsize=12)
-    ax4.set_ylabel("Intent Correct", fontsize=12)
-    ax4.set_yticks([0, 1])
-    ax4.set_yticklabels(["Incorrect", "Correct"])
-    ax4.set_ylim(-0.25, 1.25)
-    ax4.legend()
-    ax4.grid(alpha=0.3)
-
-    plt.tight_layout()
-
-    output_path = os.path.join(output_dir, "summary_dashboard.png")
-    plt.savefig(output_path, dpi=300, bbox_inches="tight")
-    print(f"  ✅ Saved: {output_path}")
-    plt.close()
+def plot_cer_forest(ev, ax, show_samples=False):
+    """Mean utterance CER per group with 95% bootstrap CI (optionally the per-sample strip)."""
+    pos, gdf, colors = _ypos(ev), ev.groups, ec.group_colors(ev.order)
+    worst = gdf["cer_mean"].idxmax()
+    rng = np.random.default_rng(ec.DEFAULT_SEED)
+    for g in ev.order:
+        y, r, c = pos[g], gdf.loc[g], colors[g]
+        if show_samples:
+            vals = ev.samples.loc[ev.samples["accent_group"] == g, "cer"].dropna().to_numpy()
+            ax.scatter(vals, y + rng.uniform(-0.18, 0.18, vals.size), s=12, color=c,
+                       alpha=0.28, linewidths=0, zorder=2)
+        ax.plot([r["cer_ci_low"], r["cer_ci_high"]], [y, y], color=c, lw=3.2,
+                solid_capstyle="round", alpha=0.55, zorder=3)
+        ec_, lw = _marker_edge(ev, g)
+        ax.scatter([r["cer_mean"]], [y], s=110, color=c, edgecolor=ec_, linewidth=lw, zorder=4)
+        if g == worst:
+            ax.scatter([r["cer_mean"]], [y], s=330, facecolor="none", edgecolor=INK,
+                       linewidth=1.0, zorder=4)
+        if show_samples:  # value column in the right margin, clear of the sample strip
+            tr = ax.get_yaxis_transform()
+            ax.text(1.02, y, f"{r['cer_mean']:.1%}", transform=tr, va="center", fontsize=10.5,
+                    fontweight="bold")
+            ax.text(1.02, y + 0.28, f"[{r['cer_ci_low']:.1%}, {r['cer_ci_high']:.1%}]", transform=tr,
+                    va="center", fontsize=8.5, color=MUTED)
+        else:
+            ax.annotate(f"{r['cer_mean']:.1%}", (r["cer_ci_high"], y), xytext=(8, 0),
+                        textcoords="offset points", va="center", fontsize=10, fontweight="bold")
+            ax.annotate(f"[{r['cer_ci_low']:.1%}, {r['cer_ci_high']:.1%}]", (r["cer_ci_high"], y),
+                        xytext=(50, 0), textcoords="offset points", va="center", fontsize=8.5, color=MUTED)
+    ref = gdf.loc[ev.metadata["baseline"], "cer_mean"]
+    ax.axvline(ref, color=FAINT, lw=1, ls=(0, (4, 3)), zorder=1)
+    ax.annotate("reference mean", (ref, -0.6), xytext=(4, -2), textcoords="offset points",
+                fontsize=8, color=MUTED, va="top")
+    ax.annotate("highest mean CER", (gdf.loc[worst, "cer_mean"], pos[worst]), xytext=(0, -16),
+                textcoords="offset points", ha="center", fontsize=8, color=INK, style="italic")
+    hi = gdf["cer_ci_high"].max()
+    if show_samples:
+        hi = max(hi, ev.samples["cer"].max())
+    ax.set_xlim(0, hi * (1.05 if show_samples else 1.32))
+    ax.xaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+    ax.set_xlabel("Character error rate (lower is better)")
+    _ylabels(ax, ev, extra=lambda g: f"\nn = {int(gdf.at[g, 'cer_n'])}")
+    _xgrid(ax)
 
 
-def create_uml_diagram(output_dir="visualizations"):
-    """
-    Simple UML-style diagram of the benchmark pipeline.
-    """
-    print("\nCreating UML diagram...")
+def plot_coverage(ev, ax):
+    """Known-intent labels per group (k / n)."""
+    pos, gdf, colors = _ypos(ev), ev.groups, ec.group_colors(ev.order)
+    for g in ev.order:
+        y, n, k = pos[g], int(gdf.at[g, "n"]), int(gdf.at[g, "n_known"])
+        ax.barh(y, n, height=0.52, color=GRID, zorder=1)
+        if k:
+            ax.barh(y, k, height=0.52, color=colors[g], zorder=2)
+        ax.annotate(f"{k}/{n}", (n, y), xytext=(6, 0), textcoords="offset points",
+                    va="center", fontsize=9.5, fontweight="bold" if k else "normal",
+                    color=INK if k else MUTED)
+    ax.set_xlim(0, gdf["n"].max() * 1.18)
+    ax.set_xticks([])
+    ax.spines["bottom"].set_visible(False)
+    _ylabels(ax, ev)
 
-    fig, ax = plt.subplots(figsize=(12, 4))
-    ax.axis("off")
 
-    boxes = [
-        ("Audio\n(Mozilla + HF)", 0.05),
-        ("Whisper ASR\nTranscription", 0.27),
-        ("Transcripts\nCSV", 0.49),
-        ("Intent\nClassification", 0.71),
-        ("Metrics +\nVisuals", 0.90),
+def plot_intent_errors(ev, ax):
+    """Known-intent misclassification rate with Wilson 95% CI; N/A where nothing is labeled."""
+    pos, gdf, colors = _ypos(ev), ev.groups, ec.group_colors(ev.order)
+    for g in ev.order:
+        y, r, c = pos[g], gdf.loc[g], colors[g]
+        if r["n_known"] == 0:
+            ax.text(0.02, y, "N/A — 0 labeled samples", va="center", fontsize=9, color=MUTED,
+                    style="italic", transform=ax.get_yaxis_transform())
+            continue
+        ax.plot([r["error_rate_ci_low"], r["error_rate_ci_high"]], [y, y], color=c, lw=3.2,
+                alpha=0.55, solid_capstyle="round", zorder=3)
+        ec_, lw = _marker_edge(ev, g)
+        ax.scatter([r["error_rate"]], [y], s=110, color=c, edgecolor=ec_, linewidth=lw, zorder=4)
+        ax.annotate(f"{int(r['errors_known'])}/{int(r['n_known'])} misrouted",
+                    (1.0, y), xytext=(8, 0), textcoords="offset points", va="center",
+                    fontsize=9, color=INK, annotation_clip=False)
+    ax.set_xlim(-0.03, 1)
+    ax.xaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+    ax.set_xlabel("Intent misclassification rate, known-intent rows only (Wilson 95% CI)")
+    _ylabels(ax, ev)
+    _xgrid(ax)
+
+
+def plot_disparity(ev, ax, clip=32.0):
+    """Jeffreys-smoothed error ratio vs. reference group, log2 axis, 95% credible interval."""
+    pos, gdf, colors = _ypos(ev), ev.groups, ec.group_colors(ev.order)
+    lo_lim, hi_lim = 1 / clip, clip
+    ax.set_xscale("log", base=2)
+    ax.axvspan(1, hi_lim, color=SHADE, alpha=0.06, zorder=0)
+    ax.axvline(1, color=FAINT, lw=1.2, zorder=1)
+    clipped = False
+    for g in ev.order:
+        y, r, c = pos[g], gdf.loc[g], colors[g]
+        if r["is_baseline"]:
+            label = "reference (1×)" if not np.isnan(r["disparity"]) else "reference has 0 labeled rows"
+            ax.scatter([1], [y], s=110, color=c, edgecolor=INK, linewidth=1.8, zorder=4)
+            ax.annotate(label, (1, y), xytext=(10, 0), textcoords="offset points", va="center",
+                        fontsize=9, color=MUTED)
+            continue
+        if np.isnan(r["disparity"]):
+            ax.text(0.02, y, "N/A — 0 labeled samples", va="center", fontsize=9, color=MUTED,
+                    style="italic", transform=ax.get_yaxis_transform())
+            continue
+        lo, hi = r["disparity_cri_low"], r["disparity_cri_high"]
+        lo_c, hi_c = max(lo, lo_lim), min(hi, hi_lim)
+        ax.plot([lo_c, hi_c], [y, y], color=c, lw=3.2, alpha=0.55, solid_capstyle="round", zorder=2)
+        for edge, orig, marker in ((lo_c, lo, "<"), (hi_c, hi, ">")):
+            if orig != edge:
+                clipped = True
+                ax.scatter([edge], [y], marker=marker, s=40, color=c, zorder=3)
+        ax.plot([1, r["disparity"]], [y, y], color=c, lw=1, zorder=2)
+        ax.scatter([r["disparity"]], [y], s=110, color=c, edgecolor="white", linewidth=1.2, zorder=4)
+        ax.annotate(f"{r['disparity']:.1f}×", (r["disparity"], y), xytext=(0, 10),
+                    textcoords="offset points", ha="center", fontsize=9, fontweight="bold")
+    ax.set_xlim(lo_lim, hi_lim)
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}×" if v >= 1 else f"1/{1 / v:g}×"))
+    note = "  ·  ◀ ▶ interval continues beyond axis" if clipped else ""
+    ax.set_xlabel(f"Error-rate ratio vs. reference (log scale; shaded = above reference){note}")
+    _ylabels(ax, ev)
+    _xgrid(ax)
+
+
+def plot_exploratory_intent(ev, ax):
+    """Panel 03: paired before/after normalization outcomes, stated descriptively."""
+    ax.set_axis_off()
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    t = ev.transitions
+    if not t["available"] or t["n"] == 0:
+        ax.text(0, 0.6, "No labeled intents available for paired comparison.", fontsize=11, color=MUTED)
+        return
+    lift = (t["incorrect_to_correct"] - t["correct_to_incorrect"]) / t["n"] * 100
+    ax.text(0.0, 0.80, f"{lift:+.0f} pp" if round(lift) else "0 pp", fontsize=30, fontweight="bold", va="center")
+    ax.text(0.40, 0.86, "Observed accuracy change after\ntranscript normalization",
+            fontsize=9.5, va="center", color=INK)
+    ax.text(0.40, 0.72, f"paired, n = {t['n']} labeled samples", fontsize=9, va="center", color=MUTED)
+    tiles = [("Incorrect → correct", t["incorrect_to_correct"]),
+             ("Correct → incorrect", t["correct_to_incorrect"]),
+             ("Correct → correct", t["correct_to_correct"]),
+             ("Incorrect → incorrect", t["incorrect_to_incorrect"])]
+    for i, (label, val) in enumerate(tiles):
+        x = 0.0 + i * 0.25
+        ax.add_patch(FancyBboxPatch((x + 0.005, 0.26), 0.225, 0.30, boxstyle="round,pad=0,rounding_size=0.02",
+                                    facecolor=BG, edgecolor=BORDER, linewidth=0.8))
+        ax.text(x + 0.117, 0.45, str(val), ha="center", va="center", fontsize=17, fontweight="bold")
+        ax.text(x + 0.117, 0.32, label, ha="center", va="center", fontsize=7.6, color=MUTED)
+    ax.text(0.0, 0.08, "Insufficient evidence for intent-disparity or mitigation conclusions.",
+            fontsize=9.5, color=INK, style="italic")
+
+
+# ----------------------------------------------------------------------------- layout helpers
+
+def _card(fig, x, y, w, h):
+    fig.patches.append(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.008",
+                                      transform=fig.transFigure, facecolor=CARD, edgecolor=BORDER,
+                                      linewidth=0.9, zorder=-10))
+
+
+def _panel_title(fig, x, y, number, title, subtitle):
+    fig.text(x, y, f"{number}", fontsize=10, fontweight="bold", color=FAINT, va="top")
+    fig.text(x + 0.022, y, title, fontsize=12.5, fontweight="bold", va="top")
+    fig.text(x + 0.022, y - 0.028, subtitle, fontsize=9, color=MUTED, va="top")
+
+
+def _footer(fig, ev, y=0.03, x=0.04, wrap=False):
+    m = ev.metadata
+    sep = "\n" if wrap else " · "
+    fig.text(x, y,
+             f"EqualVoice · Whisper ASR · reference group: {m['baseline']} · seed {m['random_seed']} · "
+             f"CER: 95% percentile bootstrap CI · rates: Wilson 95% CI{sep}disparity: Jeffreys 95% credible interval · "
+             "utterances assumed independent (speaker clustering not modelled)",
+             fontsize=7.5, color=MUTED, va="bottom", linespacing=1.5)
+
+
+def _single_chart(ev, plot_fn, title, subtitle, size=(11, 6.2), **kw):
+    fig = plt.figure(figsize=size)
+    fig.text(0.05, 0.95, title, fontsize=16, fontweight="bold", va="top")
+    fig.text(0.05, 0.895, subtitle, fontsize=10, color=MUTED, va="top")
+    ax = fig.add_axes([0.17, 0.17, 0.66, 0.64])
+    ax.set_facecolor(BG)
+    plot_fn(ev, ax, **kw)
+    _footer(fig, ev, x=0.05, y=0.025, wrap=True)
+    return fig
+
+
+def _save(fig, out_dir, stem, formats):
+    paths = []
+    for fmt in formats:
+        p = Path(out_dir) / f"{stem}.{fmt}"
+        fig.savefig(p, dpi=DPI if fmt == "png" else None)
+        paths.append(p)
+    plt.close(fig)
+    for p in paths:
+        print(f"  ✅ Saved: {p}")
+    return paths
+
+
+# ----------------------------------------------------------------------------- figures
+
+def create_scorecard(ev):
+    """The Equity Scorecard (16:9). Aggregates only — no per-sample observations."""
+    m, gdf = ev.metadata, ev.groups
+    fig = plt.figure(figsize=(16, 9))
+
+    fig.text(0.04, 0.955, "EqualVoice", fontsize=26, fontweight="bold", va="top")
+    fig.text(0.04, 0.905, "Speech recognition equity  ·  Evaluation scorecard", fontsize=12.5,
+             color=MUTED, va="top")
+    fig.patches.append(FancyBboxPatch((0.825, 0.918), 0.135, 0.036, boxstyle="round,pad=0,rounding_size=0.018",
+                                      transform=fig.transFigure, facecolor="#FDF3EA", edgecolor=SHADE,
+                                      linewidth=0.9))
+    fig.text(0.8925, 0.936, "Exploratory benchmark", fontsize=10, color=SHADE, fontweight="bold",
+             ha="center", va="center")
+
+    sizes = gdf["n"].astype(int)
+    per_group = f"{sizes.min()}" if sizes.min() == sizes.max() else f"{sizes.min()}–{sizes.max()}"
+    all_lo, all_hi = ec.bootstrap_mean_ci(ev.samples["cer"])
+    kpis = [
+        (f"{m['total_samples']}", "Audio samples", f"{m['cer_unevaluable_samples']} unevaluable for CER"),
+        (f"{m['accent_groups']}", "Accent groups", f"reference: {m['baseline']}"),
+        (per_group, "Samples per group", "balanced design" if sizes.min() == sizes.max() else "unbalanced"),
+        (f"{m['overall_cer_macro']:.1%}", "Mean CER, all groups", f"95% CI {all_lo:.1%} – {all_hi:.1%}"),
+        (f"{m['intent_label_coverage']:.0%}", "Intent label coverage",
+         f"{m['known_intent_samples']} of {m['total_samples']} labeled"),
     ]
+    x0, gap = 0.04, 0.0125
+    w = (0.92 - 4 * gap) / 5
+    for i, (val, label, sub) in enumerate(kpis):
+        x = x0 + i * (w + gap)
+        _card(fig, x, 0.735, w, 0.135)
+        fig.text(x + 0.014, 0.848, label, fontsize=9.5, color=MUTED, va="top")
+        fig.text(x + 0.014, 0.795, val, fontsize=26, fontweight="bold", va="center")
+        fig.text(x + 0.014, 0.752, sub, fontsize=8.5, color=MUTED, va="bottom")
 
-    for label, x in boxes:
-        rect = FancyBboxPatch(
-            (x, 0.35), 0.18, 0.30,
-            boxstyle="round,pad=0.02",
-            linewidth=1.5,
-            edgecolor="#333333",
-            facecolor="#f2f2f2",
-        )
-        ax.add_patch(rect)
-        ax.text(x + 0.09, 0.50, label, ha="center", va="center", fontsize=10, fontweight="bold")
+    # Panel 01 — primary outcome.
+    _card(fig, 0.04, 0.085, 0.555, 0.625)
+    _panel_title(fig, 0.055, 0.69, "01", "Transcription error by accent",
+                 "Primary evaluable outcome  ·  utterance-level mean CER  ·  95% bootstrap CI  ·  ring = highest observed mean")
+    ax1 = fig.add_axes([0.135, 0.16, 0.44, 0.45])
+    ax1.set_facecolor("none")
+    ax1.set_zorder(5)
+    plot_cer_forest(ev, ax1, show_samples=False)
 
-    for i in range(len(boxes) - 1):
-        x0 = boxes[i][1] + 0.18
-        x1 = boxes[i + 1][1]
-        arrow = FancyArrowPatch(
-            (x0, 0.50), (x1, 0.50),
-            arrowstyle="->", mutation_scale=12, linewidth=1.5, color="#333333"
-        )
-        ax.add_patch(arrow)
+    # Panel 02 — label coverage.
+    _card(fig, 0.6075, 0.415, 0.3525, 0.295)
+    _panel_title(fig, 0.6225, 0.69, "02", "Intent label coverage",
+                 "Rows with a known ground-truth intent, per group")
+    ax2 = fig.add_axes([0.69, 0.44, 0.25, 0.185])
+    ax2.set_facecolor("none")
+    ax2.set_zorder(5)
+    plot_coverage(ev, ax2)
+    for lab in ax2.get_yticklabels():
+        lab.set_fontsize(9)
 
-    ax.set_title("ASR Equity Benchmark UML Diagram", fontsize=14, fontweight="bold", pad=12)
+    # Panel 03 — exploratory downstream intent.
+    _card(fig, 0.6075, 0.085, 0.3525, 0.315)
+    _panel_title(fig, 0.6225, 0.38, "03", "Downstream intent evaluation",
+                 "Exploratory only  ·  detail in intent_errors.png / disparity_heatmap.png")
+    ax3 = fig.add_axes([0.6225, 0.1, 0.325, 0.215])
+    ax3.set_facecolor("none")
+    ax3.set_zorder(5)
+    plot_exploratory_intent(ev, ax3)
 
-    output_path = os.path.join(output_dir, "uml_diagram.png")
-    plt.tight_layout()
-    plt.savefig(output_path, dpi=300, bbox_inches="tight")
-    print(f"  ✅ Saved: {output_path}")
-    plt.close()
+    _footer(fig, ev, y=0.035)
+    return fig
+
+
+def create_pipeline_diagram():
+    stages = [("Audio", "Common Voice clips"), ("Whisper ASR", "transcription"),
+              ("Transcripts", "CSV"), ("Intent", "keyword classifier"), ("Evaluation", "CER · CI · disparity")]
+    fig = plt.figure(figsize=(13, 3.4))
+    fig.text(0.04, 0.9, "EqualVoice pipeline", fontsize=15, fontweight="bold", va="top")
+    ax = fig.add_axes([0.02, 0.05, 0.96, 0.7])
+    ax.set_axis_off()
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    w, gap = 0.16, 0.04
+    for i, (name, sub) in enumerate(stages):
+        x = 0.02 + i * (w + gap)
+        ax.add_patch(FancyBboxPatch((x, 0.25), w, 0.5, boxstyle="round,pad=0,rounding_size=0.03",
+                                    facecolor=CARD, edgecolor=BORDER, linewidth=1.2))
+        ax.add_patch(FancyBboxPatch((x, 0.71), w, 0.04, boxstyle="square,pad=0",
+                                    facecolor=INK if i == len(stages) - 1 else FAINT, edgecolor="none"))
+        ax.text(x + w / 2, 0.52, name, ha="center", va="center", fontsize=12, fontweight="bold")
+        ax.text(x + w / 2, 0.37, sub, ha="center", va="center", fontsize=9, color=MUTED)
+        if i < len(stages) - 1:
+            ax.add_patch(FancyArrowPatch((x + w + 0.004, 0.5), (x + w + gap - 0.004, 0.5),
+                                         arrowstyle="-|>", mutation_scale=14, color=FAINT, linewidth=1.4))
+    return fig
+
+
+def render_all(ev, out_dir, formats=("png",)):
+    os.makedirs(out_dir, exist_ok=True)
+    m = ev.metadata
+    print("\nRendering charts...")
+    _save(create_scorecard(ev), out_dir, "summary_dashboard", formats)
+    _save(_single_chart(ev, plot_cer_forest, "Transcription error by accent group",
+                        f"Mean utterance CER with 95% bootstrap CI; dots are individual utterances "
+                        f"(n = {m['cer_evaluable_samples']}). Primary evaluable outcome; results are exploratory.",
+                        show_samples=True),
+          out_dir, "cer_by_accent", formats)
+    _save(_single_chart(ev, plot_intent_errors, "Intent misclassification by accent group",
+                        f"Known-intent rows only ({m['known_intent_samples']} of {m['total_samples']}). "
+                        "Wide intervals reflect very small labeled samples."),
+          out_dir, "intent_errors", formats)
+    _save(_single_chart(ev, plot_disparity, "Error-rate disparity vs. reference group",
+                        "Jeffreys-smoothed ratio with 95% credible interval. A point estimate above 1× "
+                        "is not proof of disparity."),
+          out_dir, "disparity_heatmap", formats)
+    _save(create_pipeline_diagram(), out_dir, "uml_diagram", formats)
 
 
 def main():
     ensure_python_3_12_12()
-    parser = argparse.ArgumentParser(
-        description="Create visualizations for ASR equity benchmark"
-    )
-    parser.add_argument(
-        "--input",
-        type=str,
-        default="results/intents.csv",
-        help="Input CSV with all results"
-    )
-    parser.add_argument(
-        "--output",
-        type=str,
-        default="visualizations",
-        help="Output directory for charts"
-    )
-    parser.add_argument(
-        "--baseline",
-        type=str,
-        default="US",
-        help="Baseline accent group for disparity calculation"
-    )
-
+    parser = argparse.ArgumentParser(description="Create visualizations for ASR equity benchmark")
+    parser.add_argument("--input", default="results/intents.csv", help="Input CSV with all results")
+    parser.add_argument("--output", default="visualizations", help="Output directory for charts")
+    parser.add_argument("--baseline", default="US", help="Reference accent group")
+    parser.add_argument("--formats", default="png", help="Comma-separated: png,svg")
+    parser.add_argument("--seed", type=int, default=ec.DEFAULT_SEED, help="Random seed for resampling")
     args = parser.parse_args()
 
-    print(f"\n{'='*70}")
-    print(f"ASR Equity Benchmark Visualization")
-    print(f"{'='*70}")
-    print(f"Input: {args.input}")
-    print(f"Output: {args.output}")
+    formats = tuple(f.strip().lower() for f in args.formats.split(",") if f.strip())
+    if not set(formats) <= {"png", "svg", "pdf"}:
+        raise SystemExit(f"❌ Unsupported format(s): {formats}")
 
-    # Create output directory
-    os.makedirs(args.output, exist_ok=True)
-
-    # Load data
-    intents_df = pd.read_csv(args.input)
-    print(f"\nLoaded {len(intents_df)} samples from {len(intents_df['accent_group'].unique())} accent groups")
-
-    if "intent_correct" not in intents_df.columns:
-        raise SystemExit("❌ Missing 'intent_correct' column; run classify_intent.py first.")
-    intents_df["intent_correct"] = coerce_bool(intents_df["intent_correct"])
-
-    # Use known-intent subset for intent/disparity plots when available.
-    intent_eval_df = intents_df
-    if "true_intent" in intents_df.columns:
-        known_subset = intents_df[intents_df["true_intent"].astype(str).str.lower() != "unknown"].copy()
-        if len(known_subset) > 0:
-            intent_eval_df = known_subset
-            print(
-                f"\nUsing known-intent subset for intent/disparity plots: "
-                f"{len(intent_eval_df)} / {len(intents_df)} rows"
-            )
-        else:
-            print("\nNo known-intent rows found; using full dataset for intent/disparity plots.")
-
-    # Ensure CER exists (compute if missing)
-    if "cer" not in intents_df.columns:
-        if "true_transcript" in intents_df.columns and "transcribed_text" in intents_df.columns:
-            print("\nCER column missing; computing CER from transcripts...")
-            intents_df["cer"] = intents_df.apply(
-                lambda row: calculate_cer(row["true_transcript"], row["transcribed_text"]),
-                axis=1
-            )
-        else:
-            raise SystemExit("❌ Missing 'cer' and transcript columns; run calculate_metrics.py first.")
-
-    # Keep intent-eval subset aligned with CER column used by plots.
-    if "cer" not in intent_eval_df.columns:
-        intent_eval_df = intent_eval_df.merge(
-            intents_df[["filename", "cer"]],
-            on="filename",
-            how="left",
-            suffixes=("", "_from_full"),
-        )
-
-    # Create visualizations
-    create_cer_chart(intents_df, args.output, args.baseline)
-    create_intent_error_chart(intent_eval_df, args.output)
-    create_disparity_heatmap(intent_eval_df, args.baseline, args.output)
-    create_combined_summary(intents_df, args.output, intent_eval_df)
-    create_uml_diagram(args.output)
-
-    print(f"\n{'='*70}")
-    print(f"✅ All visualizations created successfully!")
-    print(f"{'='*70}")
-    print(f"Output directory: {args.output}")
-    print(f"  - cer_by_accent.png")
-    print(f"  - intent_errors.png")
-    print(f"  - disparity_heatmap.png")
-    print(f"  - summary_dashboard.png")
-    print(f"  - uml_diagram.png")
+    apply_theme()
+    df = pd.read_csv(args.input)
+    print(f"Loaded {len(df)} samples from {df['accent_group'].nunique()} accent groups")
+    try:
+        ev = ec.evaluate(df, baseline=args.baseline, seed=args.seed)
+    except ec.MissingBaselineError as exc:
+        raise SystemExit(f"❌ {exc}")
+    except ValueError as exc:
+        raise SystemExit(f"❌ {exc}  (run classify_intent.py first)")
+    render_all(ev, args.output, formats)
+    print(f"\n✅ All visualizations written to {args.output}/")
 
 
 if __name__ == "__main__":

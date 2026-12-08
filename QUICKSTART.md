@@ -13,7 +13,7 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-**Python requirement:** This project requires **Python 3.12.12**. The scripts will exit if a different version is used.
+**Python requirement:** This project requires **Python 3.12.x**. The scripts will exit on other minor versions.
 
 **Windows (Lenovo ThinkPad)**: install `ffmpeg` for Whisper audio decoding.
 ```bash
