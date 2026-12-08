@@ -2,6 +2,7 @@
 
 **A society-centered benchmark for measuring how Automatic Speech Recognition (ASR) systems create inequitable access to customer support — and what it costs in real dollars and real human time.**
 
+[![tests](https://github.com/ZelinZhu-Richard/SCAI-duke-2026/actions/workflows/tests.yml/badge.svg)](https://github.com/ZelinZhu-Richard/SCAI-duke-2026/actions/workflows/tests.yml)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Hackathon](https://img.shields.io/badge/SCAI%20Duke-2026-orange.svg)](#)
