@@ -222,7 +222,13 @@ def plot_disparity(ev, ax, clip=32.0):
                         fontsize=9, color=MUTED)
             continue
         if np.isnan(r["disparity"]):
-            ax.text(0.02, y, "N/A — 0 labeled samples", va="center", fontsize=9, color=MUTED,
+            if r["n_known"] == 0:
+                why = "N/A — 0 labeled samples"
+            elif not ev.metadata["baseline_has_labeled_intents"]:
+                why = f"N/A — reference group has 0 labeled samples ({int(r['n_known'])} labeled here)"
+            else:
+                why = "N/A"
+            ax.text(0.02, y, why, va="center", fontsize=9, color=MUTED,
                     style="italic", transform=ax.get_yaxis_transform())
             continue
         lo, hi = r["disparity_cri_low"], r["disparity_cri_high"]

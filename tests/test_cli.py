@@ -155,3 +155,15 @@ class KnownAccuracyBaselineTests(unittest.TestCase):
         self.assertNotIn("known_disparity_index", metrics)
         self.assertNotIn("known_disparity_index_after", metrics)
         self.assertIsNone(metrics["ci95"]["US"]["disparity"])
+
+
+class DisparityLabelTests(unittest.TestCase):
+    def test_missing_reference_labels_not_reported_as_group_coverage(self):
+        ev = ec.evaluate(make_results(), "Canadian")
+        fig, ax = plt.subplots()
+        visualize.plot_disparity(ev, ax)
+        texts = [t.get_text() for t in ax.texts]
+        plt.close(fig)
+        self.assertNotIn("N/A — 0 labeled samples", texts)
+        self.assertIn("N/A — reference group has 0 labeled samples (3 labeled here)", texts)
+        self.assertIn("reference has 0 labeled rows", texts)
