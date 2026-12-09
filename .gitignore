@@ -66,6 +66,7 @@ results/*.txt
 visualizations/*.png
 visualizations/*.jpg
 visualizations/*.pdf
+visualizations/*.svg
 
 # Temporary files
 *.log
