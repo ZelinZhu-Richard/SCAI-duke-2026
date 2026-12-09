@@ -25,6 +25,7 @@
 - [What We Learned](#what-we-learned)
 - [What's Next](#whats-next)
 - [How to Use the Tool](#how-to-use-the-tool)
+- [Web Scorecard](#web-scorecard)
 - [Project Structure](#project-structure)
 - [Team & License](#team--license)
 
@@ -276,6 +277,36 @@ python -m unittest discover -s tests -t . -v
 
 ---
 
+## Web Scorecard
+
+`web/` is a static, interactive version of the Equity Scorecard. It has no build step, CDN or tracking, and its fonts are self-hosted. It contains:
+
+- **Scorecard**: KPI tiles, an animated forest plot of mean CER per accent with 95% bootstrap CIs, and the "signal, not verdict" comparison with its overlap caveat.
+- **What Whisper heard**: every clip, reference against transcript, aligned word by word. Amber marks substitutions. You can filter by accent and sort by CER, and each clip with a labeled intent shows the route it took.
+- **Method**: the pipeline and the statistical choices, in plain words.
+
+The page reads `web/data.json`, which `scripts/export_web_data.py` builds from `results/intents.csv` with the same `equity_core` functions that write `metrics.json`. The web numbers therefore always match the charts.
+
+```bash
+python scripts/export_web_data.py --input results/intents.csv --output web/data.json --baseline US
+python -m http.server 8765 --directory web   # then open http://127.0.0.1:8765/
+```
+
+`tests/test_web_export.py` checks that the exported numbers equal the core's numbers.
+
+### Promo video
+
+`promo/` holds the Remotion project for the EqualVoice promo film (1920×1080, 30 fps, about 58 s). Its product shots are real Playwright captures of the web scorecard (`promo/scripts/capture.mjs`). The story, timeline, design tokens and audio credits are in `promo/SPEC.md`.
+
+```bash
+cd promo && npm install
+npx playwright install chromium   # once, for scripts/capture.mjs
+npm run render                    # out/equalvoice-promo.mp4
+npm run render:nobgm              # out/equalvoice-promo-nobgm.mp4 (sound effects only)
+```
+
+---
+
 ## Project Structure
 
 ```
@@ -290,6 +321,7 @@ SCAI-Duke-2026/
 │   ├── classify_intent.py      # Intent classification
 │   ├── equity_core.py          # Shared statistical core (CER, CIs, disparity)
 │   ├── calculate_metrics.py    # metrics.json writer
+│   ├── export_web_data.py      # web/data.json writer
 │   └── visualize.py            # Equity Scorecard + charts
 ├── tests/                      # unittest suite (core + end-to-end CLI)
 ├── docs/assets/                # Committed scorecard preview
@@ -298,6 +330,8 @@ SCAI-Duke-2026/
 │   ├── intents.csv
 │   └── metrics.json
 ├── visualizations/             # Output PNGs
+├── web/                        # Static interactive scorecard
+├── promo/                      # Remotion promo film
 ├── demo/                       # Jupyter-ready demo template
 ├── requirements.txt
 ├── README.md                   # This file

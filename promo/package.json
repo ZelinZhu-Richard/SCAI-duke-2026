@@ -1,0 +1,25 @@
+{
+  "name": "equalvoice-promo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts EqualVoicePromo out/equalvoice-promo.mp4",
+    "render:nobgm": "remotion render src/index.ts EqualVoicePromo out/equalvoice-promo-nobgm.mp4 --props=props-nobgm.json",
+    "still": "remotion still src/index.ts EqualVoicePromo"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.2.8",
+    "@fontsource/jetbrains-mono": "5.2.8",
+    "@remotion/cli": "4.0.484",
+    "@remotion/motion-blur": "^4.0.484",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "remotion": "4.0.484"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "playwright": "1.57.0",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,2449 @@
+{
+ "schema_version": "1.1",
+ "baseline": "US",
+ "kpis": {
+  "total_samples": 100,
+  "cer_unevaluable": 0,
+  "accent_groups": 5,
+  "samples_per_group": [
+   20
+  ],
+  "overall_cer": 0.10685643636737292,
+  "overall_cer_ci": [
+   0.08274675052640046,
+   0.13339360162448877
+  ],
+  "overall_cer_corpus": 0.09707579073005769,
+  "known_intent": 6,
+  "intent_coverage": 0.06
+ },
+ "highest_cer_group": "India",
+ "groups": [
+  {
+   "name": "US",
+   "color": "#2563EB",
+   "is_baseline": true,
+   "n": 20,
+   "cer_mean": 0.0793407281861046,
+   "cer_ci": [
+    0.05172253278932609,
+    0.11177065243408395
+   ],
+   "corpus_cer": 0.06772009029345373,
+   "n_known": 2,
+   "accuracy": 1.0,
+   "accuracy_ci": [
+    0.34238022750665303,
+    1.0
+   ],
+   "disparity": 1.0,
+   "disparity_cri": [
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Canadian",
+   "color": "#0D9488",
+   "is_baseline": false,
+   "n": 20,
+   "cer_mean": 0.06950162247433886,
+   "cer_ci": [
+    0.03586767836719201,
+    0.11059626510445246
+   ],
+   "corpus_cer": 0.05246589716684155,
+   "n_known": 0,
+   "accuracy": null,
+   "accuracy_ci": [
+    null,
+    null
+   ],
+   "disparity": null,
+   "disparity_cri": [
+    null,
+    null
+   ]
+  },
+  {
+   "name": "African",
+   "color": "#BE185D",
+   "is_baseline": false,
+   "n": 20,
+   "cer_mean": 0.09106770596827067,
+   "cer_ci": [
+    0.052333511629908305,
+    0.13752330056358325
+   ],
+   "corpus_cer": 0.08779264214046822,
+   "n_known": 1,
+   "accuracy": 1.0,
+   "accuracy_ci": [
+    0.20654931437723745,
+    1.0
+   ],
+   "disparity": 1.5,
+   "disparity_cri": [
+    0.002743510073872631,
+    801.9899495875635
+   ]
+  },
+  {
+   "name": "England",
+   "color": "#7C3AED",
+   "is_baseline": false,
+   "n": 20,
+   "cer_mean": 0.10606274879644928,
+   "cer_ci": [
+    0.05427227074777536,
+    0.16129547668117283
+   ],
+   "corpus_cer": 0.10727969348659004,
+   "n_known": 1,
+   "accuracy": 1.0,
+   "accuracy_ci": [
+    0.20654931437723745,
+    1.0
+   ],
+   "disparity": 1.5,
+   "disparity_cri": [
+    0.0036323336923612093,
+    834.3873408007971
+   ]
+  },
+  {
+   "name": "India",
+   "color": "#C26A27",
+   "is_baseline": false,
+   "n": 20,
+   "cer_mean": 0.1883093764117012,
+   "cer_ci": [
+    0.11047502101892999,
+    0.2814489047174997
+   ],
+   "corpus_cer": 0.169831223628692,
+   "n_known": 2,
+   "accuracy": 0.5,
+   "accuracy_ci": [
+    0.09453120573423074,
+    0.9054687942657693
+   ],
+   "disparity": 3.0,
+   "disparity_cri": [
+    0.28311434031623983,
+    2162.927275745606
+   ]
+  }
+ ],
+ "transitions": {
+  "incorrect_to_correct": 0,
+  "correct_to_incorrect": 0,
+  "correct_to_correct": 5,
+  "incorrect_to_incorrect": 1,
+  "n": 6,
+  "available": true
+ },
+ "samples": [
+  {
+   "file": "india_019.mp3",
+   "group": "India",
+   "reference": "the ladder of the fire truck was not long enough",
+   "heard": "決 uneitet nuevo",
+   "cer": 0.8125,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "replace",
+     "the ladder of the fire truck was not long enough",
+     "決 uneitet nuevo"
+    ]
+   ]
+  },
+  {
+   "file": "india_008.mp3",
+   "group": "India",
+   "reference": "the cottage burned down",
+   "heard": "The coffee's burnt out.",
+   "cer": 0.5217391304347826,
+   "known_intent": true,
+   "true_intent": "report_outage",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "the",
+     "the"
+    ],
+    [
+     "replace",
+     "cottage burned down",
+     "coffee's burnt out"
+    ]
+   ]
+  },
+  {
+   "file": "india_018.mp3",
+   "group": "India",
+   "reference": "come on in here now",
+   "heard": "Come on, you know.",
+   "cer": 0.47368421052631576,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "come on",
+     "come on"
+    ],
+    [
+     "replace",
+     "in here now",
+     "you know"
+    ]
+   ]
+  },
+  {
+   "file": "england_005.mp3",
+   "group": "England",
+   "reference": "he's the man the ads are written for",
+   "heard": "He's the man that's right before.",
+   "cer": 0.4444444444444444,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "he's the man",
+     "he's the man"
+    ],
+    [
+     "replace",
+     "the ads are written for",
+     "that's right before"
+    ]
+   ]
+  },
+  {
+   "file": "african_000.mp3",
+   "group": "African",
+   "reference": "if i had told you you wouldn't have seen the pyramids",
+   "heard": "If I don't do you, you will have seen the performance.",
+   "cer": 0.4339622641509434,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "if i",
+     "if i"
+    ],
+    [
+     "replace",
+     "had told",
+     "don't do"
+    ],
+    [
+     "equal",
+     "you you",
+     "you you"
+    ],
+    [
+     "replace",
+     "wouldn't",
+     "will"
+    ],
+    [
+     "equal",
+     "have seen the",
+     "have seen the"
+    ],
+    [
+     "replace",
+     "pyramids",
+     "performance"
+    ]
+   ]
+  },
+  {
+   "file": "england_015.mp3",
+   "group": "England",
+   "reference": "don't give in to your fears said the alchemist in a strangely gentle voice",
+   "heard": "Don't give into your fears, so they are convinced, and strangely tantambed twice.",
+   "cer": 0.3783783783783784,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "don't give",
+     "don't give"
+    ],
+    [
+     "replace",
+     "in to",
+     "into"
+    ],
+    [
+     "equal",
+     "your fears",
+     "your fears"
+    ],
+    [
+     "replace",
+     "said the alchemist in a",
+     "so they are convinced and"
+    ],
+    [
+     "equal",
+     "strangely",
+     "strangely"
+    ],
+    [
+     "replace",
+     "gentle voice",
+     "tantambed twice"
+    ]
+   ]
+  },
+  {
+   "file": "india_003.mp3",
+   "group": "India",
+   "reference": "after the dictator's rule of fourty three years was over the country was devastated",
+   "heard": "Popped and the dictator's rule of 43 years was over. The country was domestic.",
+   "cer": 0.3493975903614458,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "replace",
+     "after",
+     "popped and"
+    ],
+    [
+     "equal",
+     "the dictator's rule of",
+     "the dictator's rule of"
+    ],
+    [
+     "replace",
+     "fourty three",
+     "43"
+    ],
+    [
+     "equal",
+     "years was over the country was",
+     "years was over the country was"
+    ],
+    [
+     "replace",
+     "devastated",
+     "domestic"
+    ]
+   ]
+  },
+  {
+   "file": "india_005.mp3",
+   "group": "India",
+   "reference": "work for somebody else",
+   "heard": "Well for somebody here.",
+   "cer": 0.3181818181818182,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "replace",
+     "work",
+     "well"
+    ],
+    [
+     "equal",
+     "for somebody",
+     "for somebody"
+    ],
+    [
+     "replace",
+     "else",
+     "here"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_014.mp3",
+   "group": "Canadian",
+   "reference": "where was his horse",
+   "heard": "Where would this horse?",
+   "cer": 0.3157894736842105,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "where",
+     "where"
+    ],
+    [
+     "replace",
+     "was his",
+     "would this"
+    ],
+    [
+     "equal",
+     "horse",
+     "horse"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_012.mp3",
+   "group": "Canadian",
+   "reference": "what's all this mess",
+   "heard": "Once all this mess",
+   "cer": 0.3,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "replace",
+     "what's",
+     "once"
+    ],
+    [
+     "equal",
+     "all this mess",
+     "all this mess"
+    ]
+   ]
+  },
+  {
+   "file": "england_018.mp3",
+   "group": "England",
+   "reference": "apparently it's the dumplings that make this stew taste so good",
+   "heard": "Apparently, it's a dumpling set by this due taste so good.",
+   "cer": 0.25396825396825395,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "pay_bill",
+   "diff": [
+    [
+     "equal",
+     "apparently it's",
+     "apparently it's"
+    ],
+    [
+     "replace",
+     "the dumplings that make",
+     "a dumpling set by"
+    ],
+    [
+     "equal",
+     "this",
+     "this"
+    ],
+    [
+     "replace",
+     "stew",
+     "due"
+    ],
+    [
+     "equal",
+     "taste so good",
+     "taste so good"
+    ]
+   ]
+  },
+  {
+   "file": "us_012.mp3",
+   "group": "US",
+   "reference": "do you know what",
+   "heard": "Did you know that?",
+   "cer": 0.25,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "replace",
+     "do",
+     "did"
+    ],
+    [
+     "equal",
+     "you know",
+     "you know"
+    ],
+    [
+     "replace",
+     "what",
+     "that"
+    ]
+   ]
+  },
+  {
+   "file": "african_005.mp3",
+   "group": "African",
+   "reference": "i'm going into the desert the man answered turning back to his reading",
+   "heard": "I'm going to the desert man, Oddsit, turning back to his readings.",
+   "cer": 0.24285714285714285,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "i'm going",
+     "i'm going"
+    ],
+    [
+     "replace",
+     "into",
+     "to"
+    ],
+    [
+     "equal",
+     "the desert",
+     "the desert"
+    ],
+    [
+     "delete",
+     "the",
+     ""
+    ],
+    [
+     "equal",
+     "man",
+     "man"
+    ],
+    [
+     "replace",
+     "answered",
+     "oddsit"
+    ],
+    [
+     "equal",
+     "turning back to his",
+     "turning back to his"
+    ],
+    [
+     "replace",
+     "reading",
+     "readings"
+    ]
+   ]
+  },
+  {
+   "file": "us_008.mp3",
+   "group": "US",
+   "reference": "shakespeare never said that",
+   "heard": "Shakespeare never set them.",
+   "cer": 0.2222222222222222,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "shakespeare never",
+     "shakespeare never"
+    ],
+    [
+     "replace",
+     "said that",
+     "set them"
+    ]
+   ]
+  },
+  {
+   "file": "india_006.mp3",
+   "group": "India",
+   "reference": "his hands began to tremble and the woman sensed it",
+   "heard": "His hands began to crumble and the woman's hands did.",
+   "cer": 0.22,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "his hands began to",
+     "his hands began to"
+    ],
+    [
+     "replace",
+     "tremble",
+     "crumble"
+    ],
+    [
+     "equal",
+     "and the",
+     "and the"
+    ],
+    [
+     "replace",
+     "woman sensed it",
+     "woman's hands did"
+    ]
+   ]
+  },
+  {
+   "file": "england_003.mp3",
+   "group": "England",
+   "reference": "you'll take fifty and like it",
+   "heard": "You'll take 50 and like it.",
+   "cer": 0.20689655172413793,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "you'll take",
+     "you'll take"
+    ],
+    [
+     "replace",
+     "fifty",
+     "50"
+    ],
+    [
+     "equal",
+     "and like it",
+     "and like it"
+    ]
+   ]
+  },
+  {
+   "file": "england_019.mp3",
+   "group": "England",
+   "reference": "the alchemist is two hundred years old the englishman had told him",
+   "heard": "The Alchemist is 200 years old, the Englishman had told him.",
+   "cer": 0.19696969696969696,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "the alchemist is",
+     "the alchemist is"
+    ],
+    [
+     "replace",
+     "two hundred",
+     "200"
+    ],
+    [
+     "equal",
+     "years old the englishman had told him",
+     "years old the englishman had told him"
+    ]
+   ]
+  },
+  {
+   "file": "african_008.mp3",
+   "group": "African",
+   "reference": "there was a murmur from the crowd",
+   "heard": "They were a murmur from the crowd.",
+   "cer": 0.18181818181818182,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "replace",
+     "there was",
+     "they were"
+    ],
+    [
+     "equal",
+     "a murmur from the crowd",
+     "a murmur from the crowd"
+    ]
+   ]
+  },
+  {
+   "file": "african_019.mp3",
+   "group": "African",
+   "reference": "but we could sell tea in crystal glasses",
+   "heard": "But we could sell tea in Christy classes.",
+   "cer": 0.15,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "but we could sell tea in",
+     "but we could sell tea in"
+    ],
+    [
+     "replace",
+     "crystal glasses",
+     "christy classes"
+    ]
+   ]
+  },
+  {
+   "file": "us_007.mp3",
+   "group": "US",
+   "reference": "now i will drift gently off to dreamland",
+   "heard": "Now I would drift gently off the dreamland.",
+   "cer": 0.15,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "now i",
+     "now i"
+    ],
+    [
+     "replace",
+     "will",
+     "would"
+    ],
+    [
+     "equal",
+     "drift gently off",
+     "drift gently off"
+    ],
+    [
+     "replace",
+     "to",
+     "the"
+    ],
+    [
+     "equal",
+     "dreamland",
+     "dreamland"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_002.mp3",
+   "group": "Canadian",
+   "reference": "it's candice now on long distance from washington",
+   "heard": "It's Candace, no long distance from Washington.",
+   "cer": 0.14285714285714285,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "it's",
+     "it's"
+    ],
+    [
+     "replace",
+     "candice now on",
+     "candace no"
+    ],
+    [
+     "equal",
+     "long distance from washington",
+     "long distance from washington"
+    ]
+   ]
+  },
+  {
+   "file": "india_004.mp3",
+   "group": "India",
+   "reference": "on our way to san francisco we were listening to reggae music and smoking weed",
+   "heard": "On our way to San Francisco we will listen to raging music and smoking weed.",
+   "cer": 0.14102564102564102,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "on our way to san francisco we",
+     "on our way to san francisco we"
+    ],
+    [
+     "replace",
+     "were listening",
+     "will listen"
+    ],
+    [
+     "equal",
+     "to",
+     "to"
+    ],
+    [
+     "replace",
+     "reggae",
+     "raging"
+    ],
+    [
+     "equal",
+     "music and smoking weed",
+     "music and smoking weed"
+    ]
+   ]
+  },
+  {
+   "file": "us_011.mp3",
+   "group": "US",
+   "reference": "i told you to have the ice box fixed",
+   "heard": "I told you to have the ice box exist.",
+   "cer": 0.1388888888888889,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "i told you to have the ice box",
+     "i told you to have the ice box"
+    ],
+    [
+     "replace",
+     "fixed",
+     "exist"
+    ]
+   ]
+  },
+  {
+   "file": "us_014.mp3",
+   "group": "US",
+   "reference": "i want it as soon as possible",
+   "heard": "I wanted as soon as possible.",
+   "cer": 0.13793103448275862,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "i",
+     "i"
+    ],
+    [
+     "replace",
+     "want it",
+     "wanted"
+    ],
+    [
+     "equal",
+     "as soon as possible",
+     "as soon as possible"
+    ]
+   ]
+  },
+  {
+   "file": "india_016.mp3",
+   "group": "India",
+   "reference": "if he abandons that pursuit it's because it wasn't truelove",
+   "heard": "If he evandance that pursuit, it's because it wasn't true love.",
+   "cer": 0.13559322033898305,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "if he",
+     "if he"
+    ],
+    [
+     "replace",
+     "abandons",
+     "evandance"
+    ],
+    [
+     "equal",
+     "that pursuit it's because it wasn't",
+     "that pursuit it's because it wasn't"
+    ],
+    [
+     "replace",
+     "truelove",
+     "true love"
+    ]
+   ]
+  },
+  {
+   "file": "india_007.mp3",
+   "group": "India",
+   "reference": "they were strange books",
+   "heard": "There were strange books.",
+   "cer": 0.13043478260869565,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "replace",
+     "they",
+     "there"
+    ],
+    [
+     "equal",
+     "were strange books",
+     "were strange books"
+    ]
+   ]
+  },
+  {
+   "file": "india_010.mp3",
+   "group": "India",
+   "reference": "it was rising slowly and painfully out of the cylinder",
+   "heard": "It was rising slowly and being fully out of this cylinder.",
+   "cer": 0.12962962962962962,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "it was rising slowly and",
+     "it was rising slowly and"
+    ],
+    [
+     "replace",
+     "painfully",
+     "being fully"
+    ],
+    [
+     "equal",
+     "out of",
+     "out of"
+    ],
+    [
+     "replace",
+     "the",
+     "this"
+    ],
+    [
+     "equal",
+     "cylinder",
+     "cylinder"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_009.mp3",
+   "group": "Canadian",
+   "reference": "i need you to be spontaneous he asked me out to din din",
+   "heard": "I need you to be spontaneous. He asked me how to dindon.",
+   "cer": 0.12727272727272726,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "i need you to be spontaneous he asked me",
+     "i need you to be spontaneous he asked me"
+    ],
+    [
+     "replace",
+     "out",
+     "how"
+    ],
+    [
+     "equal",
+     "to",
+     "to"
+    ],
+    [
+     "replace",
+     "din din",
+     "dindon"
+    ]
+   ]
+  },
+  {
+   "file": "us_019.mp3",
+   "group": "US",
+   "reference": "about eleven i walked back to my home in maybury because nothing seemed to be happening",
+   "heard": "Without a lesson, I walked back to my home in Maybury because nothing seemed to be happening.",
+   "cer": 0.12643678160919541,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "replace",
+     "about eleven",
+     "without a lesson"
+    ],
+    [
+     "equal",
+     "i walked back to my home in maybury because nothing seemed to be happening",
+     "i walked back to my home in maybury because nothing seemed to be happening"
+    ]
+   ]
+  },
+  {
+   "file": "african_015.mp3",
+   "group": "African",
+   "reference": "yeah better if people are already familiar with one and are thinking of switching to the other",
+   "heard": "Yeah, better if people are ready for me with one and are thinking of switching to the other.",
+   "cer": 0.11702127659574468,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "yeah better if people are",
+     "yeah better if people are"
+    ],
+    [
+     "replace",
+     "already familiar",
+     "ready for me"
+    ],
+    [
+     "equal",
+     "with one and are thinking of switching to the other",
+     "with one and are thinking of switching to the other"
+    ]
+   ]
+  },
+  {
+   "file": "england_017.mp3",
+   "group": "England",
+   "reference": "i'd hate to have that many pins stuck in me",
+   "heard": "I hate to have that make pins stuck in me.",
+   "cer": 0.11627906976744186,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "replace",
+     "i'd",
+     "i"
+    ],
+    [
+     "equal",
+     "hate to have that",
+     "hate to have that"
+    ],
+    [
+     "replace",
+     "many",
+     "make"
+    ],
+    [
+     "equal",
+     "pins stuck in me",
+     "pins stuck in me"
+    ]
+   ]
+  },
+  {
+   "file": "india_002.mp3",
+   "group": "India",
+   "reference": "but finally the merchant appeared and asked the boy to shear four sheep",
+   "heard": "But finally the merchant appeared and asked the boy to share full ship.",
+   "cer": 0.11267605633802817,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "but finally the merchant appeared and asked the boy to",
+     "but finally the merchant appeared and asked the boy to"
+    ],
+    [
+     "replace",
+     "shear four sheep",
+     "share full ship"
+    ]
+   ]
+  },
+  {
+   "file": "african_012.mp3",
+   "group": "African",
+   "reference": "it was starlight and i explained the signs of the zodiac to her",
+   "heard": "It was starlight and I explained the signs of this idea to her.",
+   "cer": 0.1111111111111111,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "it was starlight and i explained the signs of",
+     "it was starlight and i explained the signs of"
+    ],
+    [
+     "replace",
+     "the zodiac",
+     "this idea"
+    ],
+    [
+     "equal",
+     "to her",
+     "to her"
+    ]
+   ]
+  },
+  {
+   "file": "india_015.mp3",
+   "group": "India",
+   "reference": "are you sure this is claire",
+   "heard": "Are you sure this is clear?",
+   "cer": 0.1111111111111111,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "are you sure this is",
+     "are you sure this is"
+    ],
+    [
+     "replace",
+     "claire",
+     "clear"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_018.mp3",
+   "group": "Canadian",
+   "reference": "go and speak to the tribal chieftains said the camel driver",
+   "heard": "Go and speak to the tribal chiefs, said the camel driver.",
+   "cer": 0.1016949152542373,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "go and speak to the tribal",
+     "go and speak to the tribal"
+    ],
+    [
+     "replace",
+     "chieftains",
+     "chiefs"
+    ],
+    [
+     "equal",
+     "said the camel driver",
+     "said the camel driver"
+    ]
+   ]
+  },
+  {
+   "file": "african_016.mp3",
+   "group": "African",
+   "reference": "you came so that you could learn about your dreams said the old woman",
+   "heard": "You can, so that you could learn about your dreams, set the old woman.",
+   "cer": 0.10144927536231885,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "you",
+     "you"
+    ],
+    [
+     "replace",
+     "came",
+     "can"
+    ],
+    [
+     "equal",
+     "so that you could learn about your dreams",
+     "so that you could learn about your dreams"
+    ],
+    [
+     "replace",
+     "said",
+     "set"
+    ],
+    [
+     "equal",
+     "the old woman",
+     "the old woman"
+    ]
+   ]
+  },
+  {
+   "file": "england_001.mp3",
+   "group": "England",
+   "reference": "i'm going away he said",
+   "heard": "I'm going away, he said.",
+   "cer": 0.09090909090909091,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "i'm going away he said",
+     "i'm going away he said"
+    ]
+   ]
+  },
+  {
+   "file": "african_014.mp3",
+   "group": "African",
+   "reference": "can i help you asked the man behind the window",
+   "heard": "Can I help you? Ask the man behind the window.",
+   "cer": 0.08695652173913043,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "can i help you",
+     "can i help you"
+    ],
+    [
+     "replace",
+     "asked",
+     "ask"
+    ],
+    [
+     "equal",
+     "the man behind the window",
+     "the man behind the window"
+    ]
+   ]
+  },
+  {
+   "file": "england_016.mp3",
+   "group": "England",
+   "reference": "in one he had read that many years ago a famous arabian alchemist had visited europe",
+   "heard": "In one you had read that many years ago a famous Arabian al-Qamist had visited Europe.",
+   "cer": 0.08333333333333333,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "in one",
+     "in one"
+    ],
+    [
+     "replace",
+     "he",
+     "you"
+    ],
+    [
+     "equal",
+     "had read that many years ago a famous arabian",
+     "had read that many years ago a famous arabian"
+    ],
+    [
+     "replace",
+     "alchemist",
+     "al qamist"
+    ],
+    [
+     "equal",
+     "had visited europe",
+     "had visited europe"
+    ]
+   ]
+  },
+  {
+   "file": "us_004.mp3",
+   "group": "US",
+   "reference": "he didn't need to seek out the old woman for this",
+   "heard": "You didn't need to seek out the old woman for this.",
+   "cer": 0.08163265306122448,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "replace",
+     "he",
+     "you"
+    ],
+    [
+     "equal",
+     "didn't need to seek out the old woman for this",
+     "didn't need to seek out the old woman for this"
+    ]
+   ]
+  },
+  {
+   "file": "india_009.mp3",
+   "group": "India",
+   "reference": "another who was searching the boy's bags found the piece of gold",
+   "heard": "Another who is searching the boys' bags found the piece of gold.",
+   "cer": 0.078125,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "another who",
+     "another who"
+    ],
+    [
+     "replace",
+     "was",
+     "is"
+    ],
+    [
+     "equal",
+     "searching the",
+     "searching the"
+    ],
+    [
+     "replace",
+     "boy's",
+     "boys'"
+    ],
+    [
+     "equal",
+     "bags found the piece of gold",
+     "bags found the piece of gold"
+    ]
+   ]
+  },
+  {
+   "file": "england_010.mp3",
+   "group": "England",
+   "reference": "he remembered something his grandfather had once told him that butterflies were a good omen",
+   "heard": "He remembered something his grandfather had once told him that's put the flies were a good omen.",
+   "cer": 0.07692307692307693,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "he remembered something his grandfather had once told him",
+     "he remembered something his grandfather had once told him"
+    ],
+    [
+     "replace",
+     "that butterflies",
+     "that's put the flies"
+    ],
+    [
+     "equal",
+     "were a good omen",
+     "were a good omen"
+    ]
+   ]
+  },
+  {
+   "file": "african_013.mp3",
+   "group": "African",
+   "reference": "the nearby city of ceuta had grown faster than tangier and business had fallen off",
+   "heard": "The nearby city of Suttar had grown faster than Tangier, and business had fallen off.",
+   "cer": 0.07317073170731707,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "the nearby city of",
+     "the nearby city of"
+    ],
+    [
+     "replace",
+     "ceuta",
+     "suttar"
+    ],
+    [
+     "equal",
+     "had grown faster than tangier and business had fallen off",
+     "had grown faster than tangier and business had fallen off"
+    ]
+   ]
+  },
+  {
+   "file": "us_018.mp3",
+   "group": "US",
+   "reference": "then he sat in the sunfilled doorway smoking the hookah",
+   "heard": "Then he sat in the Sun filled doorway smoking the Huka.",
+   "cer": 0.07272727272727272,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "then he sat in the",
+     "then he sat in the"
+    ],
+    [
+     "replace",
+     "sunfilled",
+     "sun filled"
+    ],
+    [
+     "equal",
+     "doorway smoking the",
+     "doorway smoking the"
+    ],
+    [
+     "replace",
+     "hookah",
+     "huka"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_007.mp3",
+   "group": "Canadian",
+   "reference": "sadly my dream of becoming a squirrel whisperer may never happen",
+   "heard": "Sadly, my dream of becoming a squirrel whisper may never happen.",
+   "cer": 0.0625,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "sadly my dream of becoming a squirrel",
+     "sadly my dream of becoming a squirrel"
+    ],
+    [
+     "replace",
+     "whisperer",
+     "whisper"
+    ],
+    [
+     "equal",
+     "may never happen",
+     "may never happen"
+    ]
+   ]
+  },
+  {
+   "file": "india_012.mp3",
+   "group": "India",
+   "reference": "where do you live",
+   "heard": "Where do you live?",
+   "cer": 0.058823529411764705,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "where do you live",
+     "where do you live"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_010.mp3",
+   "group": "Canadian",
+   "reference": "i should thank you",
+   "heard": "I should thank you.",
+   "cer": 0.05555555555555555,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "i should thank you",
+     "i should thank you"
+    ]
+   ]
+  },
+  {
+   "file": "us_006.mp3",
+   "group": "US",
+   "reference": "don't do it for me",
+   "heard": "Don't do it for me.",
+   "cer": 0.05555555555555555,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "don't do it for me",
+     "don't do it for me"
+    ]
+   ]
+  },
+  {
+   "file": "us_005.mp3",
+   "group": "US",
+   "reference": "i wish you wouldn't",
+   "heard": "I wish you wouldn't.",
+   "cer": 0.05263157894736842,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "i wish you wouldn't",
+     "i wish you wouldn't"
+    ]
+   ]
+  },
+  {
+   "file": "us_017.mp3",
+   "group": "US",
+   "reference": "you don't deny that",
+   "heard": "You don't deny that.",
+   "cer": 0.05263157894736842,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "you don't deny that",
+     "you don't deny that"
+    ]
+   ]
+  },
+  {
+   "file": "african_006.mp3",
+   "group": "African",
+   "reference": "an huge hole had been made by the impact of the projectile",
+   "heard": "And huge hope had been made by the impact of the projectile.",
+   "cer": 0.05172413793103448,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "replace",
+     "an",
+     "and"
+    ],
+    [
+     "equal",
+     "huge",
+     "huge"
+    ],
+    [
+     "replace",
+     "hole",
+     "hope"
+    ],
+    [
+     "equal",
+     "had been made by the impact of the projectile",
+     "had been made by the impact of the projectile"
+    ]
+   ]
+  },
+  {
+   "file": "england_014.mp3",
+   "group": "England",
+   "reference": "then connect to localhost within windows",
+   "heard": "Then connect to local host within Windows.",
+   "cer": 0.05,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "then connect to",
+     "then connect to"
+    ],
+    [
+     "replace",
+     "localhost",
+     "local host"
+    ],
+    [
+     "equal",
+     "within windows",
+     "within windows"
+    ]
+   ]
+  },
+  {
+   "file": "india_011.mp3",
+   "group": "India",
+   "reference": "i didn't find the blowdryer so i just used the vacuumcleaner",
+   "heard": "I didn't find the blow dryer so I just used the vacuum cleaner.",
+   "cer": 0.05,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "i didn't find the",
+     "i didn't find the"
+    ],
+    [
+     "replace",
+     "blowdryer",
+     "blow dryer"
+    ],
+    [
+     "equal",
+     "so i just used the",
+     "so i just used the"
+    ],
+    [
+     "replace",
+     "vacuumcleaner",
+     "vacuum cleaner"
+    ]
+   ]
+  },
+  {
+   "file": "us_002.mp3",
+   "group": "US",
+   "reference": "it was glaringly hot not a cloud in the sky nor a breath of wind",
+   "heard": "It was glaringly hot, not a cloud in the sky, nor a breath of wind.",
+   "cer": 0.046875,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "it was glaringly hot not a cloud in the sky nor a breath of wind",
+     "it was glaringly hot not a cloud in the sky nor a breath of wind"
+    ]
+   ]
+  },
+  {
+   "file": "african_003.mp3",
+   "group": "African",
+   "reference": "fatima appeared at the entrance to the tent",
+   "heard": "Factima appeared at the entrance to the tent.",
+   "cer": 0.046511627906976744,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "replace",
+     "fatima",
+     "factima"
+    ],
+    [
+     "equal",
+     "appeared at the entrance to the tent",
+     "appeared at the entrance to the tent"
+    ]
+   ]
+  },
+  {
+   "file": "us_013.mp3",
+   "group": "US",
+   "reference": "even then he hardly understood what this meant",
+   "heard": "Even then, he hardly understood what this meant.",
+   "cer": 0.043478260869565216,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "even then he hardly understood what this meant",
+     "even then he hardly understood what this meant"
+    ]
+   ]
+  },
+  {
+   "file": "african_004.mp3",
+   "group": "African",
+   "reference": "absolutely despicable that gingerbread men are forced to live in houses made of their own flesh",
+   "heard": "Absolutely despicable, the gingerbread men are forced to live in houses made of their own flesh.",
+   "cer": 0.042105263157894736,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "absolutely despicable",
+     "absolutely despicable"
+    ],
+    [
+     "replace",
+     "that",
+     "the"
+    ],
+    [
+     "equal",
+     "gingerbread men are forced to live in houses made of their own flesh",
+     "gingerbread men are forced to live in houses made of their own flesh"
+    ]
+   ]
+  },
+  {
+   "file": "african_007.mp3",
+   "group": "African",
+   "reference": "that he wanted to travel",
+   "heard": "That he wanted to travel.",
+   "cer": 0.041666666666666664,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "that he wanted to travel",
+     "that he wanted to travel"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_015.mp3",
+   "group": "Canadian",
+   "reference": "i should have been there",
+   "heard": "I should have been there.",
+   "cer": 0.041666666666666664,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "i should have been there",
+     "i should have been there"
+    ]
+   ]
+  },
+  {
+   "file": "england_012.mp3",
+   "group": "England",
+   "reference": "this is no place for you",
+   "heard": "This is no place for you.",
+   "cer": 0.041666666666666664,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "this is no place for you",
+     "this is no place for you"
+    ]
+   ]
+  },
+  {
+   "file": "india_001.mp3",
+   "group": "India",
+   "reference": "don't point the gun at me",
+   "heard": "Don't point the gun at me.",
+   "cer": 0.04,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "don't point the gun at me",
+     "don't point the gun at me"
+    ]
+   ]
+  },
+  {
+   "file": "india_017.mp3",
+   "group": "India",
+   "reference": "it's just that i never have",
+   "heard": "It's just that I never have.",
+   "cer": 0.037037037037037035,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "it's just that i never have",
+     "it's just that i never have"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_006.mp3",
+   "group": "Canadian",
+   "reference": "and their eyes spoke of death",
+   "heard": "and their eyes spoke of death.",
+   "cer": 0.034482758620689655,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "and their eyes spoke of death",
+     "and their eyes spoke of death"
+    ]
+   ]
+  },
+  {
+   "file": "us_016.mp3",
+   "group": "US",
+   "reference": "it's as much my fault as yours",
+   "heard": "It's as much my fault as yours.",
+   "cer": 0.03333333333333333,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "it's as much my fault as yours",
+     "it's as much my fault as yours"
+    ]
+   ]
+  },
+  {
+   "file": "us_001.mp3",
+   "group": "US",
+   "reference": "down below in the darkness were hundreds of people sleeping in peace",
+   "heard": "Down below in the darkness where hundreds of people sleeping in peace.",
+   "cer": 0.029411764705882353,
+   "known_intent": true,
+   "true_intent": "report_outage",
+   "predicted_intent": "report_outage",
+   "diff": [
+    [
+     "equal",
+     "down below in the darkness",
+     "down below in the darkness"
+    ],
+    [
+     "replace",
+     "were",
+     "where"
+    ],
+    [
+     "equal",
+     "hundreds of people sleeping in peace",
+     "hundreds of people sleeping in peace"
+    ]
+   ]
+  },
+  {
+   "file": "african_001.mp3",
+   "group": "African",
+   "reference": "he decided to spend the night there",
+   "heard": "He decided to spend the night there.",
+   "cer": 0.02857142857142857,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "he decided to spend the night there",
+     "he decided to spend the night there"
+    ]
+   ]
+  },
+  {
+   "file": "england_004.mp3",
+   "group": "England",
+   "reference": "i'm not working for any other paper",
+   "heard": "I'm not working for any other paper.",
+   "cer": 0.02857142857142857,
+   "known_intent": true,
+   "true_intent": "report_outage",
+   "predicted_intent": "report_outage",
+   "diff": [
+    [
+     "equal",
+     "i'm not working for any other paper",
+     "i'm not working for any other paper"
+    ]
+   ]
+  },
+  {
+   "file": "african_010.mp3",
+   "group": "African",
+   "reference": "with the girl with the raven hair his days would never be the same again",
+   "heard": "With the girl with the raven hair, his days would never be the same again.",
+   "cer": 0.027777777777777776,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "with the girl with the raven hair his days would never be the same again",
+     "with the girl with the raven hair his days would never be the same again"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_005.mp3",
+   "group": "Canadian",
+   "reference": "just handling them made him feel better",
+   "heard": "Just handling them made him feel better.",
+   "cer": 0.02564102564102564,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "just handling them made him feel better",
+     "just handling them made him feel better"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_003.mp3",
+   "group": "Canadian",
+   "reference": "sure you don't want me to go in with you",
+   "heard": "Sure you don't want me to go in with you.",
+   "cer": 0.025,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "sure you don't want me to go in with you",
+     "sure you don't want me to go in with you"
+    ]
+   ]
+  },
+  {
+   "file": "england_007.mp3",
+   "group": "England",
+   "reference": "most meteorites are more or less rounded",
+   "heard": "Most meteorites are more or less rounded.",
+   "cer": 0.025,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "most meteorites are more or less rounded",
+     "most meteorites are more or less rounded"
+    ]
+   ]
+  },
+  {
+   "file": "african_018.mp3",
+   "group": "African",
+   "reference": "i gotta figure some way out of this thing",
+   "heard": "I gotta figure some way out of this thing.",
+   "cer": 0.024390243902439025,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "i gotta figure some way out of this thing",
+     "i gotta figure some way out of this thing"
+    ]
+   ]
+  },
+  {
+   "file": "england_008.mp3",
+   "group": "England",
+   "reference": "he could always go back to being a shepherd",
+   "heard": "He could always go back to being a shepherd.",
+   "cer": 0.023255813953488372,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "he could always go back to being a shepherd",
+     "he could always go back to being a shepherd"
+    ]
+   ]
+  },
+  {
+   "file": "us_003.mp3",
+   "group": "US",
+   "reference": "henderson stood up with a spade in his hand",
+   "heard": "Henderson stood up with a spade in his hand.",
+   "cer": 0.023255813953488372,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "henderson stood up with a spade in his hand",
+     "henderson stood up with a spade in his hand"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_019.mp3",
+   "group": "Canadian",
+   "reference": "he's doing it because it's what he wants to do",
+   "heard": "He's doing it because it's what he wants to do.",
+   "cer": 0.021739130434782608,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "he's doing it because it's what he wants to do",
+     "he's doing it because it's what he wants to do"
+    ]
+   ]
+  },
+  {
+   "file": "us_015.mp3",
+   "group": "US",
+   "reference": "modern sewing machines can throttle their speed",
+   "heard": "Modern sewing machines can throttle their speed.",
+   "cer": 0.02127659574468085,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "modern sewing machines can throttle their speed",
+     "modern sewing machines can throttle their speed"
+    ]
+   ]
+  },
+  {
+   "file": "african_017.mp3",
+   "group": "African",
+   "reference": "even the guides spoke very little to one another",
+   "heard": "Even the guides spoke very little to one another.",
+   "cer": 0.020833333333333332,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "even the guides spoke very little to one another",
+     "even the guides spoke very little to one another"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_013.mp3",
+   "group": "Canadian",
+   "reference": "is winged victory showing anywhere in one minute",
+   "heard": "is winged victory showing anywhere in one minute.",
+   "cer": 0.020833333333333332,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "is winged victory showing anywhere in one minute",
+     "is winged victory showing anywhere in one minute"
+    ]
+   ]
+  },
+  {
+   "file": "us_009.mp3",
+   "group": "US",
+   "reference": "frank was dying so they were forced to leave him",
+   "heard": "Frank was dying so they were forced to leave him.",
+   "cer": 0.020833333333333332,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "frank was dying so they were forced to leave him",
+     "frank was dying so they were forced to leave him"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_000.mp3",
+   "group": "Canadian",
+   "reference": "only a minority of literature is written this way",
+   "heard": "Only a minority of literature is written this way.",
+   "cer": 0.02040816326530612,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "only a minority of literature is written this way",
+     "only a minority of literature is written this way"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_004.mp3",
+   "group": "Canadian",
+   "reference": "from here on you will be alone the alchemist said",
+   "heard": "From here on you will be alone the alchemist said.",
+   "cer": 0.02040816326530612,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "from here on you will be alone the alchemist said",
+     "from here on you will be alone the alchemist said"
+    ]
+   ]
+  },
+  {
+   "file": "england_011.mp3",
+   "group": "England",
+   "reference": "all they ever do really is look for food and water",
+   "heard": "All they ever do really is look for food and water.",
+   "cer": 0.02,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "all they ever do really is look for food and water",
+     "all they ever do really is look for food and water"
+    ]
+   ]
+  },
+  {
+   "file": "england_013.mp3",
+   "group": "England",
+   "reference": "it was the first time either had touched the other",
+   "heard": "It was the first time either had touched the other.",
+   "cer": 0.02,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "it was the first time either had touched the other",
+     "it was the first time either had touched the other"
+    ]
+   ]
+  },
+  {
+   "file": "england_006.mp3",
+   "group": "England",
+   "reference": "there was no excuse for goodman to fly off the handle",
+   "heard": "There was no excuse for goodman to fly off the handle.",
+   "cer": 0.018867924528301886,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "there was no excuse for goodman to fly off the handle",
+     "there was no excuse for goodman to fly off the handle"
+    ]
+   ]
+  },
+  {
+   "file": "england_002.mp3",
+   "group": "England",
+   "reference": "some of the grey ash was falling off the circular edge",
+   "heard": "Some of the grey ash was falling off the circular edge.",
+   "cer": 0.018518518518518517,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "some of the grey ash was falling off the circular edge",
+     "some of the grey ash was falling off the circular edge"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_017.mp3",
+   "group": "Canadian",
+   "reference": "it's a private club for only the most respectable people",
+   "heard": "It's a private club for only the most respectable people.",
+   "cer": 0.017857142857142856,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "it's a private club for only the most respectable people",
+     "it's a private club for only the most respectable people"
+    ]
+   ]
+  },
+  {
+   "file": "india_013.mp3",
+   "group": "India",
+   "reference": "so he asked if the old man's blessing was still with him",
+   "heard": "So he asked if the old man's blessing was still with him.",
+   "cer": 0.017857142857142856,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "so he asked if the old man's blessing was still with him",
+     "so he asked if the old man's blessing was still with him"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_001.mp3",
+   "group": "Canadian",
+   "reference": "he did find it soon after dawn and not far from the sand pits",
+   "heard": "He did find it soon after dawn and not far from the sand pits.",
+   "cer": 0.01639344262295082,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "he did find it soon after dawn and not far from the sand pits",
+     "he did find it soon after dawn and not far from the sand pits"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_011.mp3",
+   "group": "Canadian",
+   "reference": "the stranger placed his sword in its scabbard and the boy relaxed",
+   "heard": "The stranger placed his sword in its scabbard and the boy relaxed.",
+   "cer": 0.015384615384615385,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "the stranger placed his sword in its scabbard and the boy relaxed",
+     "the stranger placed his sword in its scabbard and the boy relaxed"
+    ]
+   ]
+  },
+  {
+   "file": "india_000.mp3",
+   "group": "India",
+   "reference": "i told him we could teach her to ignore people who waste her time",
+   "heard": "I told him we could teach her to ignore people who waste her time.",
+   "cer": 0.015384615384615385,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "i told him we could teach her to ignore people who waste her time",
+     "i told him we could teach her to ignore people who waste her time"
+    ]
+   ]
+  },
+  {
+   "file": "us_000.mp3",
+   "group": "US",
+   "reference": "down below in the darkness were hundreds of people sleeping in peace",
+   "heard": "Down below in the darkness were hundreds of people sleeping in peace.",
+   "cer": 0.014705882352941176,
+   "known_intent": true,
+   "true_intent": "report_outage",
+   "predicted_intent": "report_outage",
+   "diff": [
+    [
+     "equal",
+     "down below in the darkness were hundreds of people sleeping in peace",
+     "down below in the darkness were hundreds of people sleeping in peace"
+    ]
+   ]
+  },
+  {
+   "file": "african_011.mp3",
+   "group": "African",
+   "reference": "i have no information about troops or about the movement of the tribes",
+   "heard": "I have no information about troops or about the movement of the tribes.",
+   "cer": 0.014285714285714285,
+   "known_intent": true,
+   "true_intent": "account_info",
+   "predicted_intent": "account_info",
+   "diff": [
+    [
+     "equal",
+     "i have no information about troops or about the movement of the tribes",
+     "i have no information about troops or about the movement of the tribes"
+    ]
+   ]
+  },
+  {
+   "file": "england_009.mp3",
+   "group": "England",
+   "reference": "their faces were hidden behind blue veils with only their eyes showing",
+   "heard": "Their faces were hidden behind blue veils with only their eyes showing.",
+   "cer": 0.014285714285714285,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "their faces were hidden behind blue veils with only their eyes showing",
+     "their faces were hidden behind blue veils with only their eyes showing"
+    ]
+   ]
+  },
+  {
+   "file": "african_009.mp3",
+   "group": "African",
+   "reference": "but he kept quiet because he had heard what the alchemist said to the monk",
+   "heard": "But he kept quiet because he had heard what the alchemist said to the monk.",
+   "cer": 0.013513513513513514,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "but he kept quiet because he had heard what the alchemist said to the monk",
+     "but he kept quiet because he had heard what the alchemist said to the monk"
+    ]
+   ]
+  },
+  {
+   "file": "england_000.mp3",
+   "group": "England",
+   "reference": "this was the strangest of all things that ever came to earth from outer space",
+   "heard": "This was the strangest of all things that ever came to earth from outer space.",
+   "cer": 0.012987012987012988,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "this was the strangest of all things that ever came to earth from outer space",
+     "this was the strangest of all things that ever came to earth from outer space"
+    ]
+   ]
+  },
+  {
+   "file": "india_014.mp3",
+   "group": "India",
+   "reference": "he is going to transform himself into the wind just to demonstrate his powers",
+   "heard": "He is going to transform himself into the wind just to demonstrate his powers.",
+   "cer": 0.012987012987012988,
+   "known_intent": true,
+   "true_intent": "pay_bill",
+   "predicted_intent": "pay_bill",
+   "diff": [
+    [
+     "equal",
+     "he is going to transform himself into the wind just to demonstrate his powers",
+     "he is going to transform himself into the wind just to demonstrate his powers"
+    ]
+   ]
+  },
+  {
+   "file": "us_010.mp3",
+   "group": "US",
+   "reference": "the boy reminded the old man that he had said something about hidden treasure",
+   "heard": "The boy reminded the old man that he had said something about hidden treasure.",
+   "cer": 0.012987012987012988,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "the boy reminded the old man that he had said something about hidden treasure",
+     "the boy reminded the old man that he had said something about hidden treasure"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_008.mp3",
+   "group": "Canadian",
+   "reference": "then you taught me something of the universal language and the soul of the world",
+   "heard": "Then you taught me something of the universal language and the soul of the world.",
+   "cer": 0.0125,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "then you taught me something of the universal language and the soul of the world",
+     "then you taught me something of the universal language and the soul of the world"
+    ]
+   ]
+  },
+  {
+   "file": "canadian_016.mp3",
+   "group": "Canadian",
+   "reference": "then he realized that he had been distracted for a few moments looking at the sword",
+   "heard": "Then he realized that he had been distracted for a few moments looking at the sword.",
+   "cer": 0.012048192771084338,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "then he realized that he had been distracted for a few moments looking at the sword",
+     "then he realized that he had been distracted for a few moments looking at the sword"
+    ]
+   ]
+  },
+  {
+   "file": "african_002.mp3",
+   "group": "African",
+   "reference": "the guy thought he was a lunatic at large and made an unsuccessful attempt to stop him",
+   "heard": "The guy thought he was a lunatic at large and made an unsuccessful attempt to stop him.",
+   "cer": 0.011627906976744186,
+   "known_intent": false,
+   "true_intent": "unknown",
+   "predicted_intent": "unknown",
+   "diff": [
+    [
+     "equal",
+     "the guy thought he was a lunatic at large and made an unsuccessful attempt to stop him",
+     "the guy thought he was a lunatic at large and made an unsuccessful attempt to stop him"
+    ]
+   ]
+  }
+ ],
+ "methodology": {
+  "cer_interval": "percentile_bootstrap_confidence_interval(n_boot=2000)",
+  "rate_interval": "wilson_score_confidence_interval",
+  "disparity_interval": "jeffreys_beta_posterior_credible_interval(draws=20000)",
+  "seed": 42,
+  "assumptions": [
+   "Utterances are treated as independent; same-speaker clustering would make intervals too narrow.",
+   "Intent results cover only labeled rows and are exploratory when coverage is low.",
+   "The highest observed disparity is selected post hoc; its interval is per-group, not for the maximum."
+  ]
+ }
+}
