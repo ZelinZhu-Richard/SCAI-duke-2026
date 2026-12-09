@@ -35,8 +35,9 @@
     const groups = d.groups;
     const W = 760, rowH = 72, top = 34, left = 118, right = 210;
     const H = top + groups.length * rowH + 44;
-    const maxHi = Math.max(...groups.map((g) => g.cer_ci[1] ?? 0));
-    const xMax = Math.ceil((maxHi * 1.08) / 0.05) * 0.05;
+    const maxHi = Math.max(0, ...groups.map((g) => g.cer_ci[1] ?? 0));
+    // Keep at least one 5% tick of axis: an all-zero-error run would otherwise give xMax = 0 and NaN coordinates.
+    const xMax = Math.max(0.05, Math.ceil((maxHi * 1.08) / 0.05) * 0.05);
     const x = (v) => left + (v / xMax) * (W - left - right);
     const root = svg("svg", { viewBox: `0 0 ${W} ${H}` });
 
@@ -84,12 +85,13 @@
     const hi = d.groups.find((g) => g.name === d.highest_cer_group);
     const base = d.groups.find((g) => g.is_baseline);
     if (!hi || !base || hi.cer_mean == null || base.cer_mean == null) { $("signal").textContent = "Not enough data."; return; }
-    const ratio = hi.cer_mean / base.cer_mean;
+    // A zero reference mean makes the ratio undefined (0/0 or x/0): show a dash, never "NaN×" or "Infinity×".
+    const ratio = base.cer_mean > 0 ? `${(hi.cer_mean / base.cer_mean).toFixed(1)}×` : "—";
     const overlap = hi.cer_ci[0] <= base.cer_ci[1];
     const scale = Math.max(hi.cer_ci[1], base.cer_ci[1]);
-    const bar = (g) => `<span>${esc(g.name)}</span><span class="bar"><i style="width:${(g.cer_mean / scale) * 100}%;background:${g.color}"></i></span><b>${pct(g.cer_mean)}</b>`;
+    const bar = (g) => `<span>${esc(g.name)}</span><span class="bar"><i style="width:${scale > 0 ? (g.cer_mean / scale) * 100 : 0}%;background:${g.color}"></i></span><b>${pct(g.cer_mean)}</b>`;
     $("signal").innerHTML =
-      `<div class="signal-big"><strong>${ratio.toFixed(1)}×</strong><span>${esc(hi.name)} mean CER vs. ${esc(base.name)} (point estimates)</span></div>` +
+      `<div class="signal-big"><strong>${ratio}</strong><span>${esc(hi.name)} mean CER vs. ${esc(base.name)} (point estimates)</span></div>` +
       `<div class="signal-compare">${bar(hi)}${bar(base)}</div>` +
       `<p class="note">${overlap
         ? `The 95% intervals still overlap (${pct(hi.cer_ci[0])} vs. ${pct(base.cer_ci[1])}). That makes this a signal to investigate, not an established effect.`
