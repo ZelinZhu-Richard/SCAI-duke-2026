@@ -1,0 +1,548 @@
+{
+ "scorecard": {
+  "viewport": {
+   "w": 1440,
+   "h": 800
+  },
+  "kpis": [
+   {
+    "x": 100,
+    "y": 87.65625,
+    "w": 235.1875,
+    "h": 127.984375,
+    "text": "Audio clips1000 unevaluable for CER"
+   },
+   {
+    "x": 351.1875,
+    "y": 87.65625,
+    "w": 235.203125,
+    "h": 127.984375,
+    "text": "Accent groups5reference: US"
+   },
+   {
+    "x": 602.390625,
+    "y": 87.65625,
+    "w": 235.203125,
+    "h": 127.984375,
+    "text": "Clips per group20balanced design"
+   },
+   {
+    "x": 853.59375,
+    "y": 87.65625,
+    "w": 235.203125,
+    "h": 127.984375,
+    "text": "Mean CER, all groups10.7%95% CI 8.3% – 13.3%"
+   },
+   {
+    "x": 1104.796875,
+    "y": 87.65625,
+    "w": 235.1875,
+    "h": 127.984375,
+    "text": "Intent label coverage6%6 of 100 labeled"
+   }
+  ],
+  "forestCard": [
+   {
+    "x": 100,
+    "y": 231.640625,
+    "w": 753.21875,
+    "h": 561.703125,
+    "text": "01\n            \n              Transcription error by accent\n              Uttera"
+   }
+  ],
+  "forestRows": [
+   {
+    "x": 168.94171142578125,
+    "y": 368.58984375,
+    "w": 344.25726318359375,
+    "h": 32.65472412109375,
+    "text": "US (ref)n = 207.9%[5.2%, 11.2%]"
+   },
+   {
+    "x": 158.36358642578125,
+    "y": 435.2088317871094,
+    "w": 353.4942321777344,
+    "h": 32.654754638671875,
+    "text": "Canadiann = 207.0%[3.6%, 11.1%]"
+   },
+   {
+    "x": 171.50421142578125,
+    "y": 501.8278503417969,
+    "w": 371.1053466796875,
+    "h": 32.654754638671875,
+    "text": "Africann = 209.1%[5.2%, 13.8%]"
+   },
+   {
+    "x": 166.83233642578125,
+    "y": 568.4468383789062,
+    "w": 402.926025390625,
+    "h": 32.65472412109375,
+    "text": "Englandn = 2010.6%[5.4%, 16.1%]"
+   },
+   {
+    "x": 183.61358642578125,
+    "y": 635.0658569335938,
+    "w": 530.0211791992188,
+    "h": 47.458984375,
+    "text": "Indian = 20highest mean CER18.8%[11.0%, 28.1%]"
+   }
+  ],
+  "signal": [
+   {
+    "x": 869.21875,
+    "y": 231.640625,
+    "w": 470.78125,
+    "h": 291.0625,
+    "text": "02\n              \n                Signal, not verdict\n                Highest ob"
+   }
+  ],
+  "coverage": [
+   {
+    "x": 869.21875,
+    "y": 538.703125,
+    "w": 470.78125,
+    "h": 254.640625,
+    "text": "03\n              \n                Intent label coverage\n                Rows wit"
+   }
+  ],
+  "topbar": [
+   {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 65,
+    "text": "EqualVoice\n      \n      \n        Scorecard\n        What Whisper heard\n        Me"
+   }
+  ]
+ },
+ "explorer": {
+  "viewport": {
+   "w": 1100,
+   "h": 580
+  },
+  "clips": [
+   {
+    "x": 32,
+    "y": 254.953125,
+    "w": 1036,
+    "h": 88.25,
+    "text": "India\n          india_019.mp3\n        Saidthe ladder of the fire truck was not l"
+   },
+   {
+    "x": 32,
+    "y": 353.203125,
+    "w": 1036,
+    "h": 125.625,
+    "text": "India\n          india_008.mp3\n        Saidthe cottage burned down\n          Hear"
+   },
+   {
+    "x": 32,
+    "y": 488.828125,
+    "w": 1036,
+    "h": 88.25,
+    "text": "India\n          india_018.mp3\n        Saidcome on in here now\n          Heardcom"
+   },
+   {
+    "x": 32,
+    "y": 587.078125,
+    "w": 1036,
+    "h": 88.25,
+    "text": "England\n          england_005.mp3\n        Saidhe's the man the ads are written f"
+   },
+   {
+    "x": 32,
+    "y": 685.328125,
+    "w": 1036,
+    "h": 88.25,
+    "text": "African\n          african_000.mp3\n        Saidif i had told you you wouldn't hav"
+   },
+   {
+    "x": 32,
+    "y": 783.578125,
+    "w": 1036,
+    "h": 124,
+    "text": "England\n          england_015.mp3\n        Saiddon't give in to your fears said t"
+   },
+   {
+    "x": 32,
+    "y": 917.578125,
+    "w": 1036,
+    "h": 124,
+    "text": "India\n          india_003.mp3\n        Saidafter the dictator's rule of fourty th"
+   },
+   {
+    "x": 32,
+    "y": 1051.578125,
+    "w": 1036,
+    "h": 88.25,
+    "text": "India\n          india_005.mp3\n        Saidwork for somebody else\n          Heard"
+   }
+  ],
+  "heard": [
+   {
+    "x": 223,
+    "y": 301.078125,
+    "w": 684,
+    "h": 22.5,
+    "text": "Heard決 uneitet nuevo"
+   },
+   {
+    "x": 223,
+    "y": 399.328125,
+    "w": 684,
+    "h": 22.5,
+    "text": "Heardthe coffee's burnt out"
+   },
+   {
+    "x": 223,
+    "y": 534.953125,
+    "w": 684,
+    "h": 22.5,
+    "text": "Heardcome on you know"
+   },
+   {
+    "x": 223,
+    "y": 633.203125,
+    "w": 684,
+    "h": 22.5,
+    "text": "Heardhe's the man that's right before"
+   },
+   {
+    "x": 223,
+    "y": 731.453125,
+    "w": 684,
+    "h": 22.5,
+    "text": "Heardif i don't do you you will have seen the performance"
+   },
+   {
+    "x": 223,
+    "y": 847.578125,
+    "w": 684,
+    "h": 45,
+    "text": "Hearddon't give into your fears so they are convinced and strangely tantambed tw"
+   },
+   {
+    "x": 223,
+    "y": 981.578125,
+    "w": 684,
+    "h": 45,
+    "text": "Heardpopped and the dictator's rule of 43 years was over the country was domesti"
+   },
+   {
+    "x": 223,
+    "y": 1097.703125,
+    "w": 684,
+    "h": 22.5,
+    "text": "Heardwell for somebody here"
+   }
+  ],
+  "got": [
+   {
+    "x": 287,
+    "y": 303.078125,
+    "w": 147.4375,
+    "h": 18,
+    "text": "決 uneitet nuevo"
+   },
+   {
+    "x": 323,
+    "y": 401.328125,
+    "w": 168.5625,
+    "h": 18,
+    "text": "coffee's burnt out"
+   },
+   {
+    "x": 359,
+    "y": 536.953125,
+    "w": 78.25,
+    "h": 18,
+    "text": "you know"
+   },
+   {
+    "x": 404,
+    "y": 635.203125,
+    "w": 177.59375,
+    "h": 18,
+    "text": "that's right before"
+   },
+   {
+    "x": 332,
+    "y": 733.453125,
+    "w": 78.25,
+    "h": 18,
+    "text": "don't do"
+   },
+   {
+    "x": 491.25,
+    "y": 733.453125,
+    "w": 42.125,
+    "h": 18,
+    "text": "will"
+   },
+   {
+    "x": 668.375,
+    "y": 733.453125,
+    "w": 105.34375,
+    "h": 18,
+    "text": "performance"
+   },
+   {
+    "x": 386,
+    "y": 849.578125,
+    "w": 42.125,
+    "h": 18,
+    "text": "into"
+   },
+   {
+    "x": 536.125,
+    "y": 849.578125,
+    "w": 231.78125,
+    "h": 18,
+    "text": "so they are convinced and"
+   },
+   {
+    "x": 223,
+    "y": 872.078125,
+    "w": 141.46875,
+    "h": 18,
+    "text": "tantambed twice"
+   },
+   {
+    "x": 287,
+    "y": 983.578125,
+    "w": 96.3125,
+    "h": 18,
+    "text": "popped and"
+   },
+   {
+    "x": 599.3125,
+    "y": 983.578125,
+    "w": 24.0625,
+    "h": 18,
+    "text": "43"
+   },
+   {
+    "x": 223,
+    "y": 1006.078125,
+    "w": 78.25,
+    "h": 18,
+    "text": "domestic"
+   },
+   {
+    "x": 287,
+    "y": 1099.703125,
+    "w": 42.125,
+    "h": 18,
+    "text": "well"
+   },
+   {
+    "x": 455.125,
+    "y": 1099.703125,
+    "w": 42.125,
+    "h": 18,
+    "text": "here"
+   }
+  ],
+  "miss": [
+   {
+    "x": 287,
+    "y": 275.578125,
+    "w": 432,
+    "h": 20,
+    "text": "the ladder of the fire truck was not long enough"
+   },
+   {
+    "x": 323,
+    "y": 373.828125,
+    "w": 171,
+    "h": 20,
+    "text": "cottage burned down"
+   },
+   {
+    "x": 359,
+    "y": 509.453125,
+    "w": 99,
+    "h": 20,
+    "text": "in here now"
+   },
+   {
+    "x": 404,
+    "y": 607.703125,
+    "w": 207,
+    "h": 20,
+    "text": "the ads are written for"
+   },
+   {
+    "x": 332,
+    "y": 705.953125,
+    "w": 72,
+    "h": 20,
+    "text": "had told"
+   },
+   {
+    "x": 485,
+    "y": 705.953125,
+    "w": 72,
+    "h": 20,
+    "text": "wouldn't"
+   },
+   {
+    "x": 692,
+    "y": 705.953125,
+    "w": 72,
+    "h": 20,
+    "text": "pyramids"
+   },
+   {
+    "x": 386,
+    "y": 799.578125,
+    "w": 45,
+    "h": 20,
+    "text": "in to"
+   },
+   {
+    "x": 539,
+    "y": 799.578125,
+    "w": 207,
+    "h": 20,
+    "text": "said the alchemist in a"
+   },
+   {
+    "x": 223,
+    "y": 799.578125,
+    "w": 676,
+    "h": 42.5,
+    "text": "gentle voice"
+   },
+   {
+    "x": 287,
+    "y": 933.578125,
+    "w": 45,
+    "h": 20,
+    "text": "after"
+   },
+   {
+    "x": 548,
+    "y": 933.578125,
+    "w": 108,
+    "h": 20,
+    "text": "fourty three"
+   },
+   {
+    "x": 259,
+    "y": 956.078125,
+    "w": 90,
+    "h": 20,
+    "text": "devastated"
+   },
+   {
+    "x": 287,
+    "y": 1072.203125,
+    "w": 36,
+    "h": 20,
+    "text": "work"
+   },
+   {
+    "x": 449,
+    "y": 1072.203125,
+    "w": 36,
+    "h": 20,
+    "text": "else"
+   }
+  ],
+  "cer": [
+   {
+    "x": 927,
+    "y": 293.203125,
+    "w": 120,
+    "h": 24,
+    "text": "81.3%"
+   },
+   {
+    "x": 927,
+    "y": 391.453125,
+    "w": 120,
+    "h": 24,
+    "text": "52.2%"
+   },
+   {
+    "x": 927,
+    "y": 527.078125,
+    "w": 120,
+    "h": 24,
+    "text": "47.4%"
+   },
+   {
+    "x": 927,
+    "y": 625.328125,
+    "w": 120,
+    "h": 24,
+    "text": "44.4%"
+   },
+   {
+    "x": 927,
+    "y": 723.578125,
+    "w": 120,
+    "h": 24,
+    "text": "43.4%"
+   },
+   {
+    "x": 927,
+    "y": 839.703125,
+    "w": 120,
+    "h": 24,
+    "text": "37.8%"
+   },
+   {
+    "x": 927,
+    "y": 973.703125,
+    "w": 120,
+    "h": 24,
+    "text": "34.9%"
+   },
+   {
+    "x": 927,
+    "y": 1089.828125,
+    "w": 120,
+    "h": 24,
+    "text": "31.8%"
+   }
+  ],
+  "intent": [
+   {
+    "x": 223,
+    "y": 444.453125,
+    "w": 824,
+    "h": 19.375,
+    "text": "Intent report_outage → routed to unknown"
+   }
+  ],
+  "head": [
+   {
+    "x": 32,
+    "y": 143.65625,
+    "w": 487.859375,
+    "h": 36.796875,
+    "text": "What Whisper heard"
+   }
+  ],
+  "chips": [
+   {
+    "x": 573.890625,
+    "y": 156.953125,
+    "w": 494.109375,
+    "h": 30,
+    "text": "AllUSCanadianAfricanEnglandIndia"
+   }
+  ],
+  "topbar": [
+   {
+    "x": 0,
+    "y": 0,
+    "w": 1100,
+    "h": 65,
+    "text": "EqualVoice\n      \n      \n        Scorecard\n        What Whisper heard\n        Me"
+   }
+  ]
+ }
+}

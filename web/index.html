@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EqualVoice · Speech recognition equity scorecard</title>
+  <meta name="description" content="Who does speech recognition fail? An open benchmark of Whisper transcription error by accent group, with honest uncertainty.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="EqualVoice home">
+        <svg class="brand-mark" viewBox="0 0 30 24" aria-hidden="true">
+          <rect x="0" y="5" width="4" height="14" rx="2" fill="#2563EB"/>
+          <rect x="6.5" y="5" width="4" height="14" rx="2" fill="#0D9488"/>
+          <rect x="13" y="5" width="4" height="14" rx="2" fill="#BE185D"/>
+          <rect x="19.5" y="5" width="4" height="14" rx="2" fill="#7C3AED"/>
+          <rect x="26" y="5" width="4" height="14" rx="2" fill="#C26A27"/>
+        </svg>
+        <span class="brand-name">EqualVoice</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#scorecard">Scorecard</a>
+        <a href="#heard">What Whisper heard</a>
+        <a href="#method">Method</a>
+      </nav>
+      <span class="badge">Exploratory benchmark</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="eyebrow">Speech recognition equity · Whisper <span data-k="model">tiny</span> · Mozilla Common Voice</p>
+      <h1>It’s not only how often voice AI fails.<br>It’s <em>who</em> it fails.</h1>
+      <p class="lede">EqualVoice measures transcription error by accent group and follows it downstream into
+        intent routing, then reports every number with its uncertainty.</p>
+    </section>
+
+    <section id="scorecard" class="wrap" aria-labelledby="sc-title">
+      <h2 id="sc-title" class="visually-hidden">Scorecard</h2>
+      <div class="kpis" id="kpis"></div>
+
+      <div class="grid-main">
+        <article class="card card-forest" id="forest-card">
+          <header class="card-head">
+            <span class="card-num">01</span>
+            <div>
+              <h3>Transcription error by accent</h3>
+              <p class="card-sub">Utterance-level mean CER · 95% bootstrap CI · dashed line = reference mean</p>
+            </div>
+          </header>
+          <div class="forest" id="forest" role="img" aria-label="Mean character error rate by accent group with 95% confidence intervals"></div>
+        </article>
+
+        <aside class="side">
+          <article class="card card-signal" id="signal-card">
+            <header class="card-head">
+              <span class="card-num">02</span>
+              <div>
+                <h3>Signal, not verdict</h3>
+                <p class="card-sub">Highest observed mean vs. reference</p>
+              </div>
+            </header>
+            <div id="signal"></div>
+          </article>
+          <article class="card" id="coverage-card">
+            <header class="card-head">
+              <span class="card-num">03</span>
+              <div>
+                <h3>Intent label coverage</h3>
+                <p class="card-sub">Rows with a known ground-truth intent</p>
+              </div>
+            </header>
+            <div class="coverage" id="coverage"></div>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <section id="heard" class="wrap section" aria-labelledby="heard-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Transcript explorer</p>
+          <h2 id="heard-title">What Whisper heard</h2>
+          <p class="lede small">Every clip, reference against transcript, aligned word by word. Amber marks where the
+            machine heard something else.</p>
+        </div>
+        <div class="controls">
+          <div class="chips" id="chips" role="group" aria-label="Filter by accent group"></div>
+          <label class="sort">Sort
+            <select id="sort">
+              <option value="cer">Highest CER first</option>
+              <option value="group">By group</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <ol class="clips" id="clips"></ol>
+      <button class="more" id="more" type="button">Show all clips</button>
+    </section>
+
+    <section id="method" class="wrap section" aria-labelledby="method-title">
+      <p class="eyebrow">Method</p>
+      <h2 id="method-title">From a voice to a number you can defend</h2>
+      <ol class="pipeline" id="pipeline">
+        <li><span class="step">Audio</span><span class="step-sub">Common Voice clips, balanced by accent</span></li>
+        <li><span class="step">Whisper ASR</span><span class="step-sub">speech → text</span></li>
+        <li><span class="step">Intent</span><span class="step-sub">text → what the caller wants</span></li>
+        <li><span class="step">Routing</span><span class="step-sub">intent → support queue</span></li>
+        <li><span class="step">Metrics</span><span class="step-sub">CER · intent error · disparity</span></li>
+      </ol>
+      <dl class="method-grid" id="method-grid"></dl>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>EqualVoice · built at SCAI Duke 2026 · MIT licensed · Data: Mozilla Common Voice (CC0).
+      Every value on this page comes from <code>scripts/equity_core.py</code>, the same code that writes
+      <code>results/metrics.json</code>.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
