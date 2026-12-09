@@ -10,6 +10,7 @@ Usage:
 """
 
 import argparse
+import math
 import os
 import tempfile
 from pathlib import Path
@@ -106,10 +107,23 @@ def _marker_edge(ev, g):
 def plot_cer_forest(ev, ax, show_samples=False):
     """Mean utterance CER per group with 95% bootstrap CI (optionally the per-sample strip)."""
     pos, gdf, colors = _ypos(ev), ev.groups, ec.group_colors(ev.order)
+    _ylabels(ax, ev, extra=lambda g: f"\nn = {int(gdf.at[g, 'cer_n'])}")
+    ax.xaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+    ax.set_xlabel("Character error rate (lower is better)")
+    _xgrid(ax)
+    if gdf["cer_mean"].isna().all():
+        ax.set_xlim(0, 1)
+        ax.text(0.5, 0.5, "CER unavailable — no evaluable reference transcripts",
+                transform=ax.transAxes, ha="center", va="center", fontsize=11, color=MUTED, style="italic")
+        return
     worst = gdf["cer_mean"].idxmax()
     rng = np.random.default_rng(ec.DEFAULT_SEED)
     for g in ev.order:
         y, r, c = pos[g], gdf.loc[g], colors[g]
+        if np.isnan(r["cer_mean"]):
+            ax.text(0.02, y, "N/A — no evaluable references", va="center", fontsize=9, color=MUTED,
+                    style="italic", transform=ax.get_yaxis_transform())
+            continue
         if show_samples:
             vals = ev.samples.loc[ev.samples["accent_group"] == g, "cer"].dropna().to_numpy()
             ax.scatter(vals, y + rng.uniform(-0.18, 0.18, vals.size), s=12, color=c,
@@ -133,19 +147,16 @@ def plot_cer_forest(ev, ax, show_samples=False):
             ax.annotate(f"[{r['cer_ci_low']:.1%}, {r['cer_ci_high']:.1%}]", (r["cer_ci_high"], y),
                         xytext=(50, 0), textcoords="offset points", va="center", fontsize=8.5, color=MUTED)
     ref = gdf.loc[ev.metadata["baseline"], "cer_mean"]
-    ax.axvline(ref, color=FAINT, lw=1, ls=(0, (4, 3)), zorder=1)
-    ax.annotate("reference mean", (ref, -0.6), xytext=(4, -2), textcoords="offset points",
-                fontsize=8, color=MUTED, va="top")
+    if not np.isnan(ref):
+        ax.axvline(ref, color=FAINT, lw=1, ls=(0, (4, 3)), zorder=1)
+        ax.annotate("reference mean", (ref, -0.6), xytext=(4, -2), textcoords="offset points",
+                    fontsize=8, color=MUTED, va="top")
     ax.annotate("highest mean CER", (gdf.loc[worst, "cer_mean"], pos[worst]), xytext=(0, -16),
                 textcoords="offset points", ha="center", fontsize=8, color=INK, style="italic")
     hi = gdf["cer_ci_high"].max()
     if show_samples:
         hi = max(hi, ev.samples["cer"].max())
-    ax.set_xlim(0, hi * (1.05 if show_samples else 1.32))
-    ax.xaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
-    ax.set_xlabel("Character error rate (lower is better)")
-    _ylabels(ax, ev, extra=lambda g: f"\nn = {int(gdf.at[g, 'cer_n'])}")
-    _xgrid(ax)
+    ax.set_xlim(0, max(hi, 0.01) * (1.05 if show_samples else 1.32))
 
 
 def plot_coverage(ev, ax):
@@ -191,7 +202,13 @@ def plot_intent_errors(ev, ax):
 def plot_disparity(ev, ax, clip=32.0):
     """Jeffreys-smoothed error ratio vs. reference group, log2 axis, 95% credible interval."""
     pos, gdf, colors = _ypos(ev), ev.groups, ec.group_colors(ev.order)
-    lo_lim, hi_lim = 1 / clip, clip
+    # Widen the symmetric log2 axis (in powers of 2) so every point estimate stays in view;
+    # only credible-interval ends may be clipped, and those get ◀ ▶ markers.
+    pts = gdf["disparity"].to_numpy(dtype=float)
+    pts = pts[np.isfinite(pts) & (pts > 0)]
+    extent = max([clip] + [2.0 * max(p, 1 / p) for p in pts])
+    span = 2.0 ** math.ceil(math.log2(extent))
+    lo_lim, hi_lim = 1 / span, span
     ax.set_xscale("log", base=2)
     ax.axvspan(1, hi_lim, color=SHADE, alpha=0.06, zorder=0)
     ax.axvline(1, color=FAINT, lw=1.2, zorder=1)
@@ -256,6 +273,10 @@ def plot_exploratory_intent(ev, ax):
 
 
 # ----------------------------------------------------------------------------- layout helpers
+
+def _pct(v):
+    return "N/A" if v is None or not np.isfinite(v) else f"{v:.1%}"
+
 
 def _card(fig, x, y, w, h):
     fig.patches.append(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.008",
@@ -325,7 +346,8 @@ def create_scorecard(ev):
         (f"{m['total_samples']}", "Audio samples", f"{m['cer_unevaluable_samples']} unevaluable for CER"),
         (f"{m['accent_groups']}", "Accent groups", f"reference: {m['baseline']}"),
         (per_group, "Samples per group", "balanced design" if sizes.min() == sizes.max() else "unbalanced"),
-        (f"{m['overall_cer_macro']:.1%}", "Mean CER, all groups", f"95% CI {all_lo:.1%} – {all_hi:.1%}"),
+        (_pct(m["overall_cer_macro"]), "Mean CER, all groups",
+         f"95% CI {all_lo:.1%} – {all_hi:.1%}" if np.isfinite(all_lo) else "no evaluable references"),
         (f"{m['intent_label_coverage']:.0%}", "Intent label coverage",
          f"{m['known_intent_samples']} of {m['total_samples']} labeled"),
     ]

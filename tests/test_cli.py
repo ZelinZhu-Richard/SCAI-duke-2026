@@ -8,6 +8,8 @@ import unittest
 from pathlib import Path
 
 import matplotlib
+import numpy as np
+import pandas as pd
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -95,3 +97,49 @@ class CliTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RenderEdgeCaseTests(unittest.TestCase):
+    """Regression tests for review findings on PR #1."""
+
+    def _render(self, df, baseline="US"):
+        ev = ec.evaluate(df, baseline)
+        with tempfile.TemporaryDirectory() as tmp:
+            visualize.render_all(ev, tmp, ("png",))
+            names = sorted(p.name for p in Path(tmp).iterdir())
+        return ev, names
+
+    def test_no_evaluable_cer_still_renders_everything(self):
+        ev, names = self._render(make_results(true_transcript=""))
+        self.assertTrue(ev.groups["cer_mean"].isna().all())
+        self.assertEqual(len(names), 5)
+        fig, ax = plt.subplots()
+        visualize.plot_cer_forest(ev, ax, show_samples=True)
+        texts = [t.get_text() for t in ax.texts]
+        plt.close(fig)
+        self.assertTrue(any("CER unavailable" in t for t in texts))
+
+    def test_one_group_without_references(self):
+        df = make_results()
+        df.loc[df["accent_group"] == "Canadian", "true_transcript"] = None
+        ev, names = self._render(df)
+        self.assertTrue(np.isnan(ev.groups.at["Canadian", "cer_mean"]))
+        self.assertEqual(len(names), 5)
+
+    def test_out_of_range_disparity_point_stays_visible(self):
+        # 100 labeled rows each; reference has 0 errors, India has 100 → smoothed ratio 201×.
+        rows = []
+        for g, ok in (("US", True), ("India", False)):
+            for i in range(100):
+                rows.append({"filename": f"{g}_{i}", "accent_group": g, "true_transcript": "pay bill",
+                             "transcribed_text": "pay bill", "true_intent": "pay_bill", "intent_correct": ok})
+        ev = ec.evaluate(pd.DataFrame(rows), "US")
+        self.assertAlmostEqual(ev.groups.at["India", "disparity"], 201.0)
+        fig, ax = plt.subplots()
+        visualize.plot_disparity(ev, ax)
+        lo, hi = ax.get_xlim()
+        labels = [t.get_text() for t in ax.texts]
+        plt.close(fig)
+        self.assertLess(lo, 1 / 201.0)
+        self.assertGreater(hi, 201.0)
+        self.assertIn("201.0×", labels)

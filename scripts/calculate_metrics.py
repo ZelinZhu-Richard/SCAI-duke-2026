@@ -158,13 +158,17 @@ def main():
     print(f"\n{'=' * 70}\nSUMMARY (exploratory; see evaluation_metadata.assumptions)\n{'=' * 70}")
     print(f"Samples: {m['total_samples']} across {m['accent_groups']} groups "
           f"({m['cer_unevaluable_samples']} unevaluable for CER)")
-    print(f"CER: macro mean {m['overall_cer_macro']:.1%}, corpus {m['overall_cer_corpus']:.1%}")
+    if pd.isna(m["overall_cer_macro"]):
+        print("CER: N/A (no evaluable reference transcripts)")
+    else:
+        print(f"CER: macro mean {m['overall_cer_macro']:.1%}, corpus {m['overall_cer_corpus']:.1%}")
     print(f"Intent label coverage: {m['known_intent_samples']}/{m['total_samples']} "
           f"({m['intent_label_coverage']:.0%})")
     for grp, r in ev.groups.iterrows():
         acc = "N/A (0 labeled)" if r["n_known"] == 0 else f"{r['accuracy']:.0%} of {r['n_known']}"
-        print(f"  {grp:10s} CER {r['cer_mean']:6.1%} [{r['cer_ci_low']:.1%}, {r['cer_ci_high']:.1%}]  "
-              f"intent {acc}")
+        cer_txt = ("N/A (no evaluable references)" if pd.isna(r["cer_mean"]) else
+                   f"{r['cer_mean']:6.1%} [{r['cer_ci_low']:.1%}, {r['cer_ci_high']:.1%}]")
+        print(f"  {grp:10s} CER {cer_txt}  intent {acc}")
     if t["available"]:
         print(f"Normalization (paired, n={t['n']}): I→C {t['incorrect_to_correct']}, "
               f"C→I {t['correct_to_incorrect']}, C→C {t['correct_to_correct']}, "
