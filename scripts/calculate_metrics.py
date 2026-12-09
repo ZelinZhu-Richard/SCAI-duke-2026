@@ -111,12 +111,17 @@ def build_metrics(df, baseline="US", seed=ec.DEFAULT_SEED):
         metrics["disparity_index_after"] = compute_disparity_index(data, baseline, "intent_correct_after").to_dict()
 
     known = data[data["known_intent"]]
-    if len(known) and ev.metadata["baseline_has_labeled_intents"]:
+    if len(known):
+        # Accuracy does not depend on the reference group: emit it whenever labels exist.
         metrics["known_accuracy_by_group"] = compute_intent_accuracy(known, "intent_correct").to_dict()
-        metrics["known_disparity_index"] = compute_disparity_index(known, baseline, "intent_correct").to_dict()
         if has_after:
             metrics["known_accuracy_by_group_after"] = compute_intent_accuracy(known, "intent_correct_after").to_dict()
-            metrics["known_disparity_index_after"] = compute_disparity_index(known, baseline, "intent_correct_after").to_dict()
+        # Disparity needs labeled rows in the reference group.
+        if ev.metadata["baseline_has_labeled_intents"]:
+            metrics["known_disparity_index"] = compute_disparity_index(known, baseline, "intent_correct").to_dict()
+            if has_after:
+                metrics["known_disparity_index_after"] = compute_disparity_index(
+                    known, baseline, "intent_correct_after").to_dict()
 
     metrics["schema_version"] = ec.SCHEMA_VERSION
     metrics["evaluation_metadata"] = ev.metadata

@@ -143,3 +143,15 @@ class RenderEdgeCaseTests(unittest.TestCase):
         self.assertLess(lo, 1 / 201.0)
         self.assertGreater(hi, 201.0)
         self.assertIn("201.0×", labels)
+
+
+class KnownAccuracyBaselineTests(unittest.TestCase):
+    def test_known_accuracy_emitted_when_reference_has_no_labels(self):
+        import calculate_metrics
+        metrics, _ = calculate_metrics.build_metrics(make_results(), baseline="Canadian")
+        self.assertIn("known_accuracy_by_group", metrics)
+        self.assertIn("known_accuracy_by_group_after", metrics)
+        self.assertEqual(metrics["known_accuracy_by_group"]["total"]["US"], 3)
+        self.assertNotIn("known_disparity_index", metrics)
+        self.assertNotIn("known_disparity_index_after", metrics)
+        self.assertIsNone(metrics["ci95"]["US"]["disparity"])
