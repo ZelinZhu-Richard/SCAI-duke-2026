@@ -9,6 +9,10 @@
 
 > When voice AI mishears an accent, the person on the other end pays the price — in time, in money, and in dignity. EqualVoice measures that gap.
 
+[![Watch the EqualVoice demo (0:58)](docs/assets/demo-video.jpg)](https://zelinzhu-richard.github.io/demos/#equalvoice)
+
+*Demo video, 58 seconds. The web scorecard in it is on the [`claude/a-c6a75f`](https://github.com/ZelinZhu-Richard/SCAI-duke-2026/tree/claude/a-c6a75f) branch, not on `main` yet.*
+
 ![EqualVoice Equity Scorecard: transcription error by accent group with 95% confidence intervals, intent label coverage and exploratory intent results](docs/assets/equity_scorecard.png)
 
 *Equity Scorecard from the current cached run: 100 Common Voice clips, 5 accent groups, Whisper `tiny`. Aggregates only. See [Methodology & limitations](#methodology--limitations).*
